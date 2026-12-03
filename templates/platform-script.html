@@ -1,0 +1,31 @@
+{# Объединяет клиентские JavaScript-модули. #}<script>
+(()=>{'use strict';
+if(window.top!==window.self){document.body.dataset.bootFailed='true';const notice=document.getElementById('bootFailure');notice.hidden=false;notice.querySelector('h1').textContent='Откройте Folio в отдельной вкладке';notice.querySelector('p').textContent='Работа во встроенном окне не поддерживается.';notice.querySelector('#bootReload').hidden=true;window.dispatchEvent(new Event('folio:boot-ready'));return;}
+const siteHeader=document.querySelector('.site-header');
+new ResizeObserver(()=>document.documentElement.style.setProperty('--header-height',siteHeader.getBoundingClientRect().height+'px')).observe(siteHeader);
+const authShell=loggedIn=>{siteHeader.hidden=!loggedIn;document.body.classList.toggle('login-mode',!loggedIn);if(!loggedIn)document.title='Вход | Folio';};const verifiedShell={{ session_verified|default(false)|tojson }};if(!verifiedShell&&!{{ help_page|tojson }})authShell(false);
+const yandexIdEnabled={{ yandex_id_enabled|default(false)|tojson }},accessCodeEnabled={{ access_code_enabled|default(true)|tojson }};
+const apiId={{ api_id|tojson }},initialView={{ view|tojson }},isConnect={{ connect|tojson }},helpPage={{ help_page|tojson }};
+{% include 'scripts/runtime.js' %}
+{% include 'scripts/notifications.js' %}
+{% include 'scripts/service-resilience.js' %}
+{% include 'scripts/http-and-forms.js' %}
+{% include 'scripts/document.js' %}
+{% include 'folio-document-script.html' %}
+{% include 'folio-motion-script.html' %}
+{% include 'scripts/document-2.js' %}
+{% include 'folio-activity-script.html' %}
+{% include 'scripts/dialogs.js' %}
+{% include 'scripts/projects.js' %}
+{% include 'folio-home-script.html' %}
+{% include 'scripts/projects-2.js' %}
+{% include 'folio-account-script.html' %}
+{% include 'scripts/session.js' %}
+{% include 'scripts/specification.js' %}
+{% include 'scripts/log-import.js' %}
+{% include 'scripts/integration.js' %}
+{% include 'scripts/sharing-and-settings.js' %}
+{% include 'scripts/generation.js' %}
+{% include 'scripts/help-and-bootstrap.js' %}
+})();
+</script>

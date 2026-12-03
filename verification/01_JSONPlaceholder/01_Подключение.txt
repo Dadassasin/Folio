@@ -1,0 +1,29 @@
+﻿ЭТАП 1. ПОДКЛЮЧЕНИЕ JSONPLACEHOLDER
+
+Открой Folio и авторизуйся. Сначала покажи работу исходного API, затем создай новый проект JSONPlaceholder (существующий Petstore не удаляй).
+
+1. ПОКАЗАТЬ, ЧТО ИСХОДНЫЙ API РАБОТАЕТ БЕЗ FOLIO
+
+GET – получение публикации (ожидается HTTP 200):
+
+curl.exe -i -sS --max-time 25 'https://jsonplaceholder.typicode.com/posts/1'
+
+GET – несуществующая публикация (ожидается HTTP 404):
+
+curl.exe -i -sS --max-time 25 'https://jsonplaceholder.typicode.com/posts/101'
+
+POST – создание публикации (ожидается HTTP 201):
+
+'{"title":"Direct API demo","body":"Request without Folio","userId":1}' | curl.exe -i -sS --max-time 25 -X POST -H 'Content-Type: application/json' --data-binary '@-' 'https://jsonplaceholder.typicode.com/posts'
+
+PATCH – изменение публикации (ожидается HTTP 200):
+
+'{"title":"Updated without Folio"}' | curl.exe -i -sS --max-time 25 -X PATCH -H 'Content-Type: application/json' --data-binary '@-' 'https://jsonplaceholder.typicode.com/posts/1'
+
+JSONPlaceholder имитирует операции записи и изменения. Они не изменяют данные постоянно.
+
+Если проект уже существует, открой журнал Folio. Эти обращения не должны в нём появиться сами по себе, поскольку клиент обращался напрямую к исходному серверу и ещё не передавал журнал.
+
+Создай проект из файла jsonplaceholder-v1.yaml, который находится рядом с этим TXT. Связанные файлы не нужны. Проверь спецификацию (4 операции), укажи базовый адрес https://jsonplaceholder.typicode.com и создай проект. В настройках включи сохранение тел запросов и ответов для тестовых данных. Оставь ручной список полей пустым для фильтрации по OpenAPI.
+
+Далее открой 02_Прокси.txt.

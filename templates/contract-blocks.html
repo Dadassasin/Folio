@@ -1,0 +1,26 @@
+{# Отображает параметры и схемы контракта OpenAPI. #}{% macro media_schemas(info,label,anchor='') -%}
+{% if info %}<details class="inline-schema"{% if anchor %} id="{{ anchor }}"{% endif %}><summary>{{ label }}: {{ info.content_type }}</summary><div class="accordion-content">
+{% for media in info.alternatives|default([info],true) %}{% if media.description %}<p class="subtle">{{ media.description }}</p>{% endif %}<div class="code-toolbar"><span>{{ 'Тело запроса' if label=='Схема запроса' else label|replace('Схема ответа','Ответ') }} ({{ media.content_type }})</span><button type="button" class="copy">Копировать</button></div><div class="codebox"><pre tabindex="0"><code>{{ media.schema|tojson(indent=2) }}</code></pre></div>{% if media.example is defined %}<p class="subtle">Пример из OpenAPI (не реальный запрос)</p><div class="codebox"><pre tabindex="0"><code>{{ media.example|tojson(indent=2) }}</code></pre></div>{% endif %}{% if media.examples %}<p class="subtle">Именованные примеры из OpenAPI</p><div class="codebox"><pre tabindex="0"><code>{{ media.examples|tojson(indent=2) }}</code></pre></div>{% endif %}{% for key in ("encoding","itemSchema","prefixEncoding","itemEncoding","schemaEncoding") if key in media %}<p class="subtle">{{ key }}</p><div class="codebox"><pre tabindex="0"><code>{{ media[key]|tojson(indent=2) }}</code></pre></div>{% endfor %}{% endfor %}</div></details>{% endif %}
+{%- endmacro %}
+{% macro endpoint_contract(ep,preview=false) -%}
+{% from 'document-metadata.html' import servers_view,external_info %}
+{% if ep.deprecated %}<p class="quiet-note">Устаревший метод. Проверьте замену.</p>{% endif %}
+{% if ep.contract_description and ep.contract_description!=ep.description and ep.contract_description!=ep.summary %}<p class="contract-description">{{ ep.contract_description }}</p>{% endif %}
+{% if ep.security_options is defined %}<h3 class="subhead">Авторизация</h3><p class="subtle">{{ ep.auth_text }}</p>{% endif %}
+{% set complex_security=namespace(value=false) %}{% for option in ep.security_options|default([]) %}{% for item in option if item.flows or item.openIdConnectUrl or item.description or item.bearerFormat %}{% set complex_security.value=true %}{% endfor %}{% endfor %}
+{% if ep.display_servers or ep.operation_id or ep.external_docs or ep.path_description or ep.path_summary or ep.callbacks or complex_security.value or ep.parameters %}
+<details class="method-extra"><summary>Дополнительные сведения</summary><div class="accordion-content">
+{% if ep.operation_id or ep.path_summary or ep.path_description %}<dl class="contract-facts">{% if ep.operation_id %}<div><dt>Идентификатор операции</dt><dd><code>{{ ep.operation_id }}</code></dd></div>{% endif %}{% if ep.path_summary %}<div><dt>Маршрут</dt><dd>{{ ep.path_summary }}</dd></div>{% endif %}{% if ep.path_description %}<div><dt>Описание маршрута</dt><dd>{{ ep.path_description }}</dd></div>{% endif %}</dl>{% endif %}
+{% if ep.external_docs %}<h3 class="subhead">Внешняя документация</h3>{{ external_info(ep.external_docs) }}{% endif %}
+{% if ep.display_servers %}<h3 class="subhead">Серверы метода</h3>{{ servers_view(ep.display_servers) }}{% endif %}
+{% if complex_security.value %}<h3 class="subhead">Схемы авторизации</h3>{% for option in ep.security_options %}{% for item in option %}<p><strong>{{ item.id }}</strong>{% if item.description %}<br>{{ item.description }}{% endif %}{% if item.bearerFormat %}<br>Формат токена: {{ item.bearerFormat }}{% endif %}{% if item.openIdConnectUrl %}<br>{{ item.openIdConnectUrl }}{% endif %}</p>{% if item.flows %}<div class="codebox"><pre tabindex="0"><code>{{ item.flows|tojson(indent=2) }}</code></pre></div>{% endif %}{% endfor %}{% endfor %}{% endif %}
+{% if ep.parameters %}<h3 class="subhead">Ограничения и примеры параметров</h3><div class="codebox"><pre tabindex="0"><code>{{ ep.parameters|tojson(indent=2) }}</code></pre></div>{% endif %}
+{% if ep.callbacks %}<h3 class="subhead">Callbacks</h3><p class="subtle">Описание обратных вызовов, Folio их не выполняет.</p><div class="codebox"><pre tabindex="0"><code>{{ ep.callbacks|tojson(indent=2) }}</code></pre></div>{% endif %}
+</div></details>{% endif %}
+<div class="method-schemas" id="schema-{{ ep.anchor }}">{{ media_schemas(ep.request_details,'Схема запроса','schema-' ~ ep.anchor ~ '-request') }}
+</div>
+{%- endmacro %}
+{% macro response_contract(ep,preview=false) -%}
+{% if not preview %}{% for response in ep.response_details if response.body %}{{ media_schemas(response.body,'Схема ответа '+response.status,'schema-' ~ ep.anchor ~ '-response-' ~ response.status) }}{% endfor %}{% endif %}
+{% if not preview %}{% for response in ep.response_details if response.links or response.headers %}<details class="method-extra"><summary>Дополнительно об ответе {{ response.status }}</summary><div class="accordion-content">{% if response.links %}<h3 class="subhead">Связанные операции</h3><div class="codebox"><pre tabindex="0"><code>{{ response.links|tojson(indent=2) }}</code></pre></div>{% endif %}{% if response.headers %}<h3 class="subhead">Заголовки ответа</h3><div class="codebox"><pre tabindex="0"><code>{{ response.headers|tojson(indent=2) }}</code></pre></div>{% endif %}</div></details>{% endfor %}{% endif %}
+{%- endmacro %}

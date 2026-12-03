@@ -1,0 +1,33 @@
+{# Разметка страницы входа. #}<section id="login" class="auth-view" aria-labelledby="loginTitle"{% if help_page %} hidden{% endif %}>
+  <div class="login-brand" aria-hidden="true">{% include 'folio-logo.html' %}</div>
+  <h1 id="loginTitle">Вход в Folio</h1>
+  <p id="loginReason">Введите ключ доступа.</p>
+  <p id="authChecking" class="auth-checking" role="status">Проверяем вход...</p>
+  <div id="authUnavailable" hidden>
+    <p id="authUnavailableMessage" class="auth-notice" role="alert"></p>
+    <button type="button" id="retryAuth" class="button auth-retry">Повторить</button>
+  </div>
+  <div id="oauthLogin" hidden>
+    <p id="oauthError" class="auth-notice" role="alert" hidden></p>
+    <a class="button yandex-login" href="/auth/yandex/start"><svg class="yandex-brand-icon" width="26" height="26" viewBox="0 0 16.08 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0.04 8C0.04 3.5816 3.6208 0 8.04 0C12.4576 0 16.04 3.5816 16.04 8C16.04 12.4184 12.4576 16 8.04 16C3.6208 16 0.04 12.4184 0.04 8Z" fill="#FC3F1D"/><path d="M9.064 4.5328H8.3248C6.9696 4.5328 6.2568 5.2192 6.2568 6.2312C6.2568 7.3752 6.7496 7.9112 7.7616 8.5984L8.5976 9.1616L6.1952 12.7512H4.4L6.556 9.54C5.316 8.6512 4.62 7.788 4.62 6.328C4.62 4.4976 5.896 3.248 8.316 3.248H10.7184V12.7424H9.064V4.5328Z" fill="white"/></svg><span>Войти с Яндекс ID</span></a>
+    {% if access_code_enabled %}<div class="auth-divider"><span>или</span></div>{% endif %}
+  </div>
+  <form id="loginForm" novalidate hidden>
+    <div class="field auth-field">
+      <label for="adminToken">Ключ доступа</label>
+      <div class="password-field">
+        <input id="adminToken" name="access-key" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required aria-describedby="authKeyError">
+        <button type="button" id="showPassword" aria-label="Показать ключ" aria-pressed="false" title="Показать ключ">
+          <svg class="eye-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.8-6 10-6 10 6 10 6-3.8 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+          <svg class="eye-closed" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 18 18M10.6 6.1 12 6c6.2 0 10 6 10 6a19 19 0 0 1-3 3.3M6.2 6.9A19 19 0 0 0 2 12s3.8 6 10 6c1.6 0 3-.4 4.3-1M10 10a2.8 2.8 0 0 0 4 4"/></svg>
+        </button>
+      </div>
+      <p id="authKeyError" class="auth-error" role="alert" hidden></p>
+    </div>
+    <p id="authSubmitError" class="auth-notice" role="alert" hidden></p>
+    <button id="signIn" class="primary auth-submit" type="submit"><span id="signInLabel">Войти</span><span class="auth-spinner" aria-hidden="true" hidden></span></button>
+    <p class="auth-help">Ключ выдаёт владелец сервиса.</p>
+  </form>
+  <a class="button auth-help-link" href="/help/start"><span>Справка</span></a>
+  <noscript><p class="auth-notice">Для входа необходимо включить JavaScript в браузере.</p></noscript>
+</section>

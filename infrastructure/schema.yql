@@ -1,0 +1,22 @@
+-- Создаёт таблицы исходного демонстрационного API товаров.
+CREATE TABLE IF NOT EXISTS products (
+ id Utf8, name Utf8, price Double, PRIMARY KEY (id)
+);
+CREATE TABLE IF NOT EXISTS request_logs (
+ request_id Utf8, created_at Utf8, method Utf8, route Utf8,
+ status_code Int64, duration_ms Int64, request_json Utf8, response_json Utf8,
+ PRIMARY KEY (request_id)
+);
+CREATE TABLE IF NOT EXISTS api_specs (
+ spec_id Utf8, version Utf8, author Utf8, created_at Utf8, object_key Utf8,
+ PRIMARY KEY (spec_id)
+);
+CREATE TABLE IF NOT EXISTS documentation_runs (
+ run_id Utf8, created_at Utf8, version Utf8, object_key Utf8,
+ status Utf8, ai_mode Utf8, PRIMARY KEY (run_id)
+);
+CREATE TABLE IF NOT EXISTS endpoint_stats (
+ endpoint_key Utf8, method Utf8, route Utf8, calls Int64, errors Int64,
+ avg_duration_ms Double, has_example Int64, last_updated Utf8,
+ PRIMARY KEY (endpoint_key)
+);

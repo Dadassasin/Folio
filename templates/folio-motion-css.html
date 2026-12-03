@@ -1,0 +1,41 @@
+{# Стили анимаций и переходов. #}/* Анимации Folio: состояние определяют нативные элементы. Фильтры и списки страниц не анимируют компоновку. */
+:root,.folio-doc{--motion-fast:120ms;--motion-normal:150ms;--motion-disclosure:200ms;--motion-exit:140ms;--motion-ease:cubic-bezier(.2,.65,.3,1);--motion-exit-ease:cubic-bezier(.4,0,1,1)}
+button,.button,.nav-home,.project-nav a,summary,.folio-doc .nav-link,.folio-doc .nav-endpoint{transition-property:background-color,border-color,color,box-shadow;transition-duration:var(--motion-fast);transition-timing-function:var(--motion-ease)}
+button:not(:disabled):active,.button:active,.project-menu>summary:active{filter:brightness(.94)}
+input:not([type=checkbox]),textarea,select,.upload-area,.connect-upload{transition:border-color var(--motion-fast) var(--motion-ease),background-color var(--motion-fast) var(--motion-ease),box-shadow var(--motion-fast) var(--motion-ease)}
+summary::after,summary .chevron,.activity-chevron,.connect-options svg{transition:transform var(--motion-disclosure) var(--motion-ease)}
+.folio-switch,.folio-switch:after{transition-duration:var(--motion-normal);transition-timing-function:var(--motion-ease)}
+@supports selector(details::details-content) and (interpolate-size:allow-keywords) and (transition-behavior:allow-discrete){
+  details:not(.project-menu)::details-content{interpolate-size:allow-keywords;block-size:0;opacity:0;overflow:clip;transition:block-size var(--motion-disclosure) var(--motion-ease),opacity var(--motion-normal) var(--motion-ease),content-visibility var(--motion-disclosure) allow-discrete}
+  details[open]:not(.project-menu)::details-content{block-size:auto;opacity:1;overflow:visible}
+}
+/* Меню отображаются поверх содержимого, а не изменяют высоту блоков. */
+.project-menu[open] .menu-items{animation:folio-menu-in var(--motion-fast) var(--motion-ease) both}
+@supports selector(details::details-content) and (transition-behavior:allow-discrete){
+ .project-menu::details-content{opacity:0;transition:opacity var(--motion-fast) var(--motion-ease),content-visibility var(--motion-fast) allow-discrete}
+ .project-menu[open]::details-content{opacity:1}
+ .project-menu[open] .menu-items{animation:none}
+ .project-menu:not([open]) .menu-items{pointer-events:none}
+}
+@media(max-width:740px){
+ @supports (transition-behavior:allow-discrete){
+  .folio-doc .nav{opacity:1;transition:opacity var(--motion-fast) var(--motion-ease),display var(--motion-fast) allow-discrete}
+  .folio-doc .nav:not(.is-open){opacity:0;pointer-events:none}
+  @starting-style{.folio-doc .nav.is-open{opacity:0}}
+ }
+}
+@keyframes folio-menu-in{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+@keyframes folio-dialog-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes folio-backdrop-in{from{opacity:0}to{opacity:1}}
+dialog.folio-dialog[open]{animation:folio-dialog-in var(--motion-disclosure) var(--motion-ease) both}
+dialog.folio-dialog[open]::backdrop{animation:folio-backdrop-in var(--motion-normal) var(--motion-ease) both}
+dialog.folio-dialog[data-motion-closing]::backdrop{animation:folio-backdrop-in var(--motion-exit) var(--motion-exit-ease) reverse both}
+/* Только небольшие секции под управлением пользователя. Видимость определяется атрибутом hidden. */
+@supports (transition-behavior:allow-discrete) and (interpolate-size:allow-keywords){
+ #connectOptionsBody,#logDates{interpolate-size:allow-keywords;block-size:auto;opacity:1;overflow:clip;transition:block-size var(--motion-disclosure) var(--motion-ease),opacity var(--motion-normal) var(--motion-ease),display var(--motion-disclosure) allow-discrete}
+ #connectOptionsBody[hidden],#logDates[hidden]{block-size:0;opacity:0;pointer-events:none}
+ @starting-style{ #connectOptionsBody:not([hidden]),#logDates:not([hidden]){block-size:0;opacity:0}}
+}
+/* Нативная семантика прогресса сохраняется; заполнение соответствует значениям сервера. */
+#generationProgress::-webkit-progress-value{transition:width var(--motion-disclosure) var(--motion-ease)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}details::details-content{transition:none!important}dialog::backdrop{animation:none!important}}

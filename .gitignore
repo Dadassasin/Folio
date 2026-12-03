@@ -1,0 +1,38 @@
+# Исключает временные данные и конфиденциальные файлы из Git.
+.env
+.env.cloud
+__pycache__/
+.pytest_cache/
+*.pyc
+data/
+deployment/
+infrastructure/gateway.generated.yaml
+
+.env.*
+!.env.example
+!.env.cloud.example
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+authorized_key*.json
+
+# Локальные окружения, результаты проверок и сборки.
+.venv/
+venv/
+.env.cloud.local
+.aws/
+*.log
+.coverage
+htmlcov/
+
+# Выходные файлы браузерных проверок.
+docs/
+*.bak

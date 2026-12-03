@@ -1,0 +1,93 @@
+{# Общие компоненты интерфейса. #}<style>
+/* Общие элементы управления, отступы и раскрываемые блоки.
+   Загружаются после прежних стилей в рабочей области и самостоятельных документах. */
+:root { --component-pad: 16px; --component-gap: 12px; --component-radius: 8px; --component-control: 40px; }
+button,.button { line-height:1.4; min-height:var(--button); border-radius:var(--radius); gap:var(--s2); }
+button:not(:disabled):not(.primary):not(.delete-primary):not(.danger):hover,.button:not(.primary):hover { border-color:var(--line-strong); }
+button.primary:not(:disabled):hover,.button.primary:hover { background:var(--action-hover);border-color:var(--action-hover);color:#fff; }
+button.danger:not(:disabled):hover { background:var(--danger-soft);color:var(--danger);border-color:var(--danger); }
+button:disabled { cursor:not-allowed; }
+button svg,.button svg { flex-shrink:0; }
+/* Внутренняя рамка фокуса видна даже в анимируемых и обрезаемых контейнерах. */
+:where(button,.button,a,summary,[tabindex]):focus-visible { outline-offset:-2px!important; }
+input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not(.visually-hidden),textarea,select {
+  max-width:100%;min-width:0;border-radius:var(--radius);line-height:1.45;
+}
+input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not(.visually-hidden):focus,textarea:focus,select:focus {
+  border-color:var(--focus)!important;outline:2px solid var(--focus)!important;outline-offset:-2px!important;box-shadow:none!important;
+}
+input[aria-invalid=true]:focus,textarea[aria-invalid=true]:focus,select[aria-invalid=true]:focus {border-color:var(--danger)!important;outline-color:var(--danger)!important;}
+#login #adminToken[aria-invalid=true]:focus-visible {outline-width:2px!important;outline-offset:-2px!important;}
+/* Стрелки выбора: прежнее сокращённое свойство background сбрасывало изображение. */
+select:not([multiple]):not([size]) {
+  appearance:none; padding-inline-end:36px!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23626761' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:16px 16px!important;
+}
+.field {min-width:0;}
+.field>label:not(.button):not(.folio-switch-row):not(.strict-check):not(.check),.accordion-content>label:not(.check) {display:block;line-height:1.4;margin:0 0 8px;}
+.field>.hint {margin:8px 0 0;line-height:1.5;}
+label.check,.strict-check {display:flex;align-items:flex-start;gap:10px;line-height:1.5;cursor:pointer;}
+label.check input[type=checkbox],.strict-check input[type=checkbox] {flex:none;width:16px;height:16px;min-height:0;margin:3px 0 0;accent-color:var(--accent);}
+/* Нативный выбор файлов сохраняет доступность и возможность выбора нескольких файлов, но использует общие стили. */
+input[type=file]:not(.visually-hidden) {display:block;width:100%;padding:6px 8px!important;min-height:var(--component-control);background:var(--surface);border:1px solid var(--line-strong);color:var(--muted);font:inherit;}
+input[type=file]::file-selector-button {font:600 13px/1.4 var(--font-ui);color:var(--ink);background:var(--canvas);border:1px solid var(--line);border-radius:var(--radius);padding:7px 12px;margin:0 10px 0 0;cursor:pointer;}
+input[type=file]:hover::file-selector-button {background:var(--accent-soft);border-color:var(--line-strong);}
+.file-picker {position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px;border:1px solid var(--line-strong);border-radius:var(--radius);min-width:0;background:var(--surface);}
+.file-picker>.button {margin:0;flex:none;cursor:pointer;background:var(--canvas);}
+.file-picker>span {min-width:0;flex:1 1 100px;overflow-wrap:anywhere;color:var(--muted);font-size:13px;}
+.file-picker:focus-within {outline:2px solid var(--focus);outline-offset:-2px;}
+.file-picker>input:disabled+.button {opacity:.48;cursor:not-allowed;}
+/* Заголовок и тело раскрываемого блока принадлежат одному компоненту с рамкой. */
+.connect-body details.current-spec,#contextDialog details.current-spec,.connect-body details.connect-key,.request-technical {
+  min-width:0;margin:var(--component-gap) 0;padding:0;border:1px solid var(--line);border-radius:var(--component-radius);background:var(--surface);
+}
+.connect-body details.current-spec>summary,#contextDialog details.current-spec>summary,.connect-body details.connect-key>summary,.request-technical>summary {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:var(--component-control);margin:0;padding:10px var(--component-pad);border:0;border-radius:7px;background:transparent;max-width:none;color:var(--ink);font-weight:600;line-height:1.5;
+}
+.connect-body details.current-spec>summary:hover,#contextDialog details.current-spec>summary:hover,.connect-body details.connect-key>summary:hover,.request-technical>summary:hover {background:var(--accent-soft);color:var(--ink);}
+.connect-body details.current-spec[open]>summary,#contextDialog details.current-spec[open]>summary,.connect-body details.connect-key[open]>summary,.request-technical[open]>summary {border-radius:7px 7px 0 0;border-bottom:1px solid var(--line);background:var(--canvas);}
+.accordion-content {padding:var(--component-pad);min-width:0;}
+.accordion-content>.field:last-child,.accordion-content>p:last-child,.accordion-content>pre:last-child {margin-bottom:0!important;}
+.accordion-content>.field>label:not(:first-child),.accordion-content #relatedPaths:not(:empty) {margin-top:var(--component-gap);}
+#relatedPaths .field {margin:12px 0;}
+#relatedPaths .field:last-child {margin-bottom:16px;}
+.accordion-content .strict-check {margin:12px 0 0;}
+#contextDialog [data-panel=integration] details.current-spec {margin:var(--component-pad) 0 0;}
+/* Блок параметров использует кнопку, но повторяет форму нативного details. */
+#connectOptions {margin-top:var(--component-gap);border:1px solid var(--line);border-radius:var(--component-radius);}
+#connectOptions .connect-options {margin:0;min-height:var(--component-control);padding:10px var(--component-pad);border-radius:7px;color:var(--ink);}
+#connectOptions .connect-options[aria-expanded=true] {border-radius:7px 7px 0 0;border-bottom:1px solid var(--line);background:var(--canvas);}
+#connectOptionsBody {padding:var(--component-pad);}
+.connect-result-state {align-items:flex-start;}
+.connect-result-state>div {min-width:0;}
+#connectSuccess .connect-result-state h2 {line-height:32px;margin:0 0 2px;}
+.connect-progress-mark {align-self:flex-start;margin:0;line-height:1;}
+/* Строки методов до генерации: без новых столбцов статуса и изменений содержимого. */
+#endpointStats .method-row {border:1px solid var(--line);border-radius:var(--component-radius);margin:0 0 8px;background:var(--surface);}
+#endpointStats .method-row>summary {padding:12px var(--component-pad);margin:0;min-height:48px;gap:12px;grid-template-columns:66px minmax(0,1fr) 16px;align-items:center;border-radius:7px;}
+#endpointStats .method-row[open]>summary {border-radius:7px 7px 0 0;border-bottom:1px solid var(--line);background:var(--canvas);}
+#endpointStats .method-row>summary:hover {background:var(--accent-soft);}
+#endpointStats .method-body {padding:12px var(--component-pad) 16px 94px;}
+#endpointStats .method-body p:last-child {margin-bottom:0;}
+#endpointStats .method-title {min-width:0;}
+#endpointStats .method-title>* {min-width:0;overflow-wrap:anywhere;}
+/* Сгенерированные раскрываемые блоки контракта имеют общую рамку, а не отдельный заголовок. */
+.folio-doc .article .ep-body details:not(.endpoint) {border:1px solid var(--line);border-radius:var(--component-radius);margin:8px 0;padding:0;min-width:0;}
+.folio-doc .article .ep-body details:not(.endpoint)>summary {margin:0;padding:10px 12px;border:0;border-radius:7px;min-height:var(--component-control);}
+.folio-doc .article .ep-body details[open]:not(.endpoint)>summary {border-bottom:1px solid var(--line);border-radius:7px 7px 0 0;}
+.folio-doc .article .ep-body details:not(.endpoint)>.accordion-content {padding:12px;}
+.folio-doc .article .endpoint>summary {padding-inline:var(--component-pad)!important;}
+.folio-doc .article .doc-warning>summary {margin:0;padding:8px 4px;gap:12px;}
+.folio-doc .nav .method-group>summary {padding-inline:10px;}
+.project-menu .menu-items a {padding:10px 14px;}
+@media(max-width:740px){
+ :root {--component-pad:12px;--component-control:44px;}
+ button,.button {min-height:44px;}
+ #endpointStats .method-row>summary {grid-template-columns:58px minmax(0,1fr) 16px;gap:8px;min-height:44px;}
+ #endpointStats .method-body {padding:12px var(--component-pad);}
+ .folio-doc .article .endpoint>summary {padding-inline:10px!important;}
+ .folio-doc .article .ep-body details:not(.endpoint)>summary {min-height:44px;}
+ #connectSuccess .connect-result-state h2 {line-height:1.5;min-height:32px;display:flex;align-items:center;}
+}
+</style>

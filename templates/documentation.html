@@ -1,0 +1,343 @@
+{# Шаблон документации API с методами, схемами и примерами. #}<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Техническая документация OpenAPI, дополненная фактическими HTTP-запросами">
+  <title>{{ doc.api_name or doc.title }} | Folio</title>{% include 'folio-favicon.html' %}
+  <style>
+    * { box-sizing: border-box }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px }
+    body { margin: 0; min-width: 300px }
+    a { color: inherit; text-decoration: none }
+    button,input { font: inherit }
+    button { cursor: pointer }
+    button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible {outline: 2px solid var(--accent); outline-offset: 3px}
+    [hidden] {display:none!important}
+    .mono, code, .http-method, .route, .metric-number, .status-number, .summary-count {font-family: Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace}
+    .menu-button {display:none;border:1px solid var(--hairline);border-radius:7px;background:var(--canvas);color:var(--ink);padding:7px 10px}
+    .app {display:grid;grid-template-columns:244px minmax(0,1fr);min-height:calc(100vh - 60px)}
+    .nav {background:var(--sidebar);border-right:1px solid var(--hairline);height:calc(100vh - 60px);position:sticky;top:60px;overflow:auto;padding:26px 16px 24px}
+    .nav-group-label {font-size:12px;font-weight:600;color:var(--muted);margin:16px 10px 9px}
+    .nav-group-label:first-child {margin-top:0}
+    .nav-link {display:flex;align-items:center;min-height:35px;padding:7px 10px;border-radius:6px;color:var(--secondary);font-weight:500}
+    .nav-link:hover {background:#ecf0eb;color:var(--ink)}
+    .nav-link.active {background:#e7ede7;color:var(--ink);font-weight:700}
+    .nav-subtitle {font-size:12px;color:var(--muted);padding:14px 10px 6px}
+    .filter {margin:4px 0 12px;position:relative}
+    .filter input {width:100%;height:38px;border:1px solid #dbe2da;border-radius:6px;color:var(--ink);background:var(--canvas);padding:0 12px;outline:none}
+    .filter input::placeholder {color:var(--muted)}
+    .nav-endpoint {display:flex;align-items:center;gap:10px;padding:7px 9px;margin:2px 0;border-radius:5px;color:var(--secondary);font-size:12px;min-width:0}
+    .nav-endpoint:hover {background:#edf1ed}
+    .nav-endpoint .mini-method {font:700 10px Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;min-width:46px}
+    .nav-endpoint .mini-route {font-family:Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;overflow-wrap:anywhere;font-size:12px;min-width:0}
+    .is-get {color:var(--get)} .is-post {color:var(--post)} .is-delete {color:var(--delete)} .is-put,.is-patch {color:var(--warn)}
+    .nav-note {border-top:1px solid var(--hairline);margin:25px 9px 0;padding-top:16px;color:var(--muted);font-size:12px;line-height:1.7}
+    .workspace {min-width:0;padding:42px 46px 72px}
+    .workspace-grid {display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;width:100%;margin:0}
+    .article,.inspector {min-width:0}
+    .eyebrow {font-size:12px;color:var(--muted);margin:0 0 12px}
+    h1 {font-weight:600;font-size:35px;letter-spacing:-.85px;line-height:1.15;margin:0 0 14px}
+    .lede {margin:0;max-width:650px;color:var(--secondary);font-size:15px;line-height:1.7}
+    .meta-line {display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;color:var(--secondary);font-size:12px;margin:23px 0 0}
+    .meta-line strong {font-weight:700;color:var(--ink)}
+    .main-divider {border:0;border-top:1px solid var(--hairline);margin:31px 0 37px}
+    .section-head {display:flex;align-items:baseline;justify-content:space-between;gap:15px;margin:0 0 16px}
+    h2 {font-size:21px;font-weight:600;letter-spacing:-.3px;line-height:1.35;margin:0}
+    .section-count {font:12px Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;color:var(--muted)}
+    .section {scroll-margin-top:92px}
+    .endpoint-list {border-top:1px solid var(--hairline)}
+    .endpoint {border-bottom:1px solid var(--hairline);scroll-margin-top:78px;background:var(--canvas)}
+    .endpoint > summary {list-style:none;display:grid;grid-template-columns:68px minmax(150px,1fr) minmax(130px,1fr) 18px;gap:13px;align-items:center;padding:17px 6px 17px 0;cursor:pointer;min-height:66px}
+    .endpoint > summary::-webkit-details-marker {display:none}
+    .http-method {font-size:12px;font-weight:700}
+    .route {font-size:13px;letter-spacing:-.35px;overflow-wrap:anywhere;color:var(--ink);font-weight:600}
+    .endpoint-summary {color:var(--secondary);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .chevron {width:18px;height:18px;color:#68736b;display:flex;align-items:center;justify-content:center;transition:transform 130ms ease;font-size:19px;font-weight:400}
+    .endpoint[open] .chevron {transform:rotate(45deg)}
+    .ep-body {padding:5px 0 32px 81px}
+    .ep-description {font-size:14px;color:var(--secondary);line-height:1.7;margin:0 0 13px}
+    .source {font-size:12px;color:var(--muted)}
+    .small-divider {height:1px;background:var(--hairline);margin:20px 0}
+    .endpoint-metrics {display:flex;gap:28px;flex-wrap:wrap;font-size:12px;color:var(--secondary)}
+    .endpoint-metrics strong {font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+    .subhead {font-size:13px;font-weight:600;color:var(--ink);margin:26px 0 10px}
+    .subtle {color:var(--muted);font-size:13px;margin:7px 0 0}
+    .table-scroll {overflow:auto;border:1px solid var(--hairline);border-radius:7px}
+    .table {border-collapse:collapse;width:100%;font-size:12px;min-width:420px}
+    .table th,.table td {text-align:left;padding:9px 11px;border-bottom:1px solid var(--hairline);vertical-align:top}
+    .table th {background:var(--paper);color:var(--secondary);font-weight:600}
+    .table tr:last-child td {border-bottom:0}
+    .table code {font-size:12px;color:var(--ink);background:var(--raised);padding:3px 5px;border-radius:4px}
+    .http-status {font-family:Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;font-size:12px;font-weight:600;color:var(--ink)}
+    .http-status.ok {color:var(--get)}
+    .code-toolbar {display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:var(--secondary);margin:16px 0 7px}
+    .codebox {position:relative;background:var(--terminal);border:1px solid #293b31;border-radius:7px;overflow:hidden}
+    .codebox pre {margin:0;color:var(--terminal-text);padding:17px 18px;overflow:auto;max-height:400px;line-height:1.7;font-size:12px;tab-size:2}
+    .codebox code {font-size:12px}
+    .codebox .json-key {color:#a5d0a8}
+    .codebox .json-str {color:#e4d19a}
+    .codebox .json-num {color:#9ec8e6}
+    .codebox .json-bool {color:#e3b0ab}
+    .copy {font-size:12px;color:var(--terminal-text);border:1px solid #60736a;border-radius:4px;background:#2b3a32;padding:5px 9px}
+    .copy:hover {background:#36483e}
+    .example-block {margin:16px 0 0}
+    .example-caption {font-size:12px;color:var(--muted);margin:8px 0 4px}
+    .example-layout {display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+    .explanation {border-left:2px solid var(--hairline);padding:2px 0 2px 13px;margin:15px 0 0;font-size:13px;color:var(--secondary)}
+    .explanation strong {font-weight:600;color:var(--ink)}
+    .explanation p {margin:5px 0 0}
+    .status-inline {display:flex;flex-wrap:wrap;gap:8px;margin:7px 0}
+    .status-inline span {font-family:Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;font-size:12px;background:var(--raised);padding:4px 7px;border-radius:4px}
+    .quiet-note {background:var(--paper);border:1px solid var(--hairline);border-radius:7px;padding:13px 14px;color:var(--secondary);font-size:13px}
+    .schemas {margin-top:60px}
+    .schema-entry {padding:22px 0;border-bottom:1px solid var(--hairline)}
+    .schema-entry h3 {font-weight:600;font-size:14px;margin:0 0 15px}
+    .schema-entry .http-method {margin-right:9px}
+    .schema-cols {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+    .schema-cols .codebox pre {max-height:300px}
+    .inspector {border-left:1px solid var(--hairline);padding-left:28px;align-self:start;position:static;max-height:none;overflow:visible}
+    .inspector-heading {font-size:13px;font-weight:600;margin:0 0 20px}
+    .inspector-total {font:500 38px/1.1 Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;letter-spacing:-2px;color:var(--ink);margin-bottom:4px}
+    .inspector-label {font-size:12px;color:var(--muted)}
+    .inspector-rates {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+    .inspector-rates strong {display:block;font:600 17px Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;color:var(--ink)}
+    .inspector-rates span {font-size:12px;color:var(--muted)}
+    .inspector-rule {border:0;border-top:1px solid var(--hairline);margin:25px 0 22px}
+    .inspector-subhead {font-size:12px;font-weight:600;margin:0 0 15px}
+    .bar-row {display:grid;grid-template-columns:44px minmax(0,1fr) 30px;gap:10px;align-items:center;margin:12px 0;font-size:12px}
+    .bar-track {background:var(--raised);height:7px;border-radius:3px;overflow:hidden}
+    .bar-fill {height:100%;background:var(--accent);border-radius:2px;min-width:0}
+    .bar-label {font-family:Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;color:var(--secondary)}
+    .bar-num {text-align:right;font:11px Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;color:var(--ink);font-variant-numeric:tabular-nums}
+    .status-list {list-style:none;padding:0;margin:0}
+    .status-list li {display:grid;grid-template-columns:1fr auto;gap:12px;border-bottom:1px solid var(--hairline);padding:9px 0;font-size:12px}
+    .status-list li:last-child {border-bottom:0}
+    .status-label {color:var(--secondary)}
+    .status-number {color:var(--ink);font-size:12px}
+    .coverage {display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-bottom:10px}
+    .coverage strong {font-variant-numeric:tabular-nums}
+    .inspector-note {color:var(--muted);font-size:12px;line-height:1.65;margin:14px 0}
+    .page-footer {border-top:1px solid var(--hairline);margin-top:52px;padding:16px 0;color:var(--muted);font-size:12px;line-height:1.7}
+    @media (max-width:1250px) {.workspace {padding:36px 34px 64px}.workspace-grid {gap:32px;grid-template-columns:minmax(0,1fr) 245px}.inspector {padding-left:20px}.endpoint > summary {grid-template-columns:63px minmax(100px,1fr) minmax(85px,.8fr) 16px;gap:9px}}
+    @media (max-width:1100px) {.workspace-grid {grid-template-columns:1fr}.inspector {position:static;max-height:none;overflow:visible;border-left:0;border-top:1px solid var(--hairline);padding:24px 0 0}.inspector-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px}.inspector-rule {margin:20px 0 16px}}
+    @media (max-width:740px) {
+      .menu-button {display:block}.app {display:block}.nav {position:fixed;top:56px;left:0;width:min(275px,88vw);height:calc(100dvh - 56px);z-index:25;transform:translateX(-102%);transition:transform 150ms ease;box-shadow:none}
+      .nav.is-open {transform:translateX(0);box-shadow:8px 0 24px #19211e22}
+      .workspace {padding:30px 20px 55px}.workspace-grid {gap:34px}.identity-sep {display:none}
+      h1 {font-size:29px}.lede {font-size:14px}.endpoint > summary {grid-template-columns:52px minmax(0,1fr) 18px;min-height:61px;gap:10px}.endpoint-summary {display:none}
+      .ep-body {padding-left:0}.endpoint-metrics {gap:14px}.inspector-grid {display:block}
+      .section-head {margin-bottom:10px}.schemas {margin-top:48px}
+    }
+    @media (prefers-reduced-motion: reduce) {html {scroll-behavior:auto}.nav,.chevron {transition:none}}
+
+    /* Понятные элементы управления, стабильная типографика и нативная тематическая прокрутка. */
+    :root {font-size:15px;line-height:1.6;scrollbar-color:#829087 #f4f6f3;scrollbar-width:thin}
+    .nav,.table-scroll {scrollbar-width:thin;scrollbar-color:#829087 #f4f6f3}
+    .codebox pre {scrollbar-width:thin;scrollbar-color:#779184 #19231f;overscroll-behavior:auto;max-height:400px;font-size:13px;line-height:1.65}
+    @supports selector(::-webkit-scrollbar) {
+      :root,.nav,.table-scroll,.codebox pre {scrollbar-width:auto;scrollbar-color:auto}
+      ::-webkit-scrollbar {width:11px;height:11px}
+      ::-webkit-scrollbar-track {background:#f4f6f3}
+      ::-webkit-scrollbar-thumb {background:#829087;border:3px solid #f4f6f3;border-radius:9px}
+      ::-webkit-scrollbar-thumb:hover {background:#53685c}
+      ::-webkit-scrollbar-button {display:none;width:0;height:0}
+      .codebox pre::-webkit-scrollbar-track,.codebox pre::-webkit-scrollbar-corner {background:var(--terminal)}
+      .codebox pre::-webkit-scrollbar-thumb {background:#779184;border:3px solid var(--terminal)}
+      .codebox pre::-webkit-scrollbar-thumb:hover {background:#a6beb0}
+    }
+    .nav-note,.nav-group-label,.nav-subtitle {font-size:13px}
+    .nav-link {min-height:40px;font-size:14px}
+    .nav-endpoint {min-height:36px}
+    .nav-endpoint .mini-method {font-size:12px}
+    .nav-endpoint .mini-route {font-size:12px}
+    .nav-endpoint.active {background:#e4ece6;color:var(--ink)}
+    h1 {font-size:36px;font-weight:700;letter-spacing:-.7px}
+    h2 {font-size:22px;font-weight:650}
+    .meta-line {font-size:14px;margin-top:18px}
+    .main-divider {margin:24px 0 27px}
+    .endpoint-list {border:0;display:grid;gap:10px}
+    .endpoint {border:1px solid var(--hairline);border-radius:8px;min-width:0;overflow:clip}
+    .endpoint > summary {grid-template-columns: max-content minmax(0,max-content) minmax(0,1fr) 22px;gap:14px;padding:14px 18px;min-height:58px;transition:background-color 120ms ease}
+    .endpoint > summary:hover {background:#f3f6f3}
+    .endpoint[open] > summary {background:#edf3ee;border-bottom:1px solid var(--hairline)}
+    .endpoint > summary:focus-visible {outline-offset:-3px}
+    .endpoint .http-method {display:inline-flex;justify-content:center;align-items:center;min-width:60px;font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:2px 7px;line-height:1.6}
+    .route {font-size:14px;letter-spacing:0}
+    .endpoint-summary {font-size:14px;white-space:normal;overflow-wrap:anywhere}
+    .chevron {width:20px;height:20px}
+    .endpoint[open] .chevron {transform:rotate(180deg)}
+    .ep-body {padding:16px 20px 24px}
+    .ep-description {font-size:15px;max-width:78ch;margin:0 0 6px;color:var(--ink)}
+    .source {font-size:12px}
+    .endpoint-metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 0;padding:10px 0;border-block:1px solid var(--hairline);font-size:13px}
+    .endpoint-metrics span {display:flex;flex-direction:column;gap:2px}
+    .endpoint-metrics strong {font-size:18px;font-weight:650}
+    .subhead {font-size:15px;margin:18px 0 8px;font-weight:650}
+    .subtle,.quiet-note {font-size:14px}
+    .table {font-size:13px;min-width:340px}
+    .table th,.table td {padding:10px 12px}
+    .table code,.http-status {font-size:12px}
+    .example-caption {font-size:12px;margin:0;color:var(--secondary)}
+    .example-layout.has-request {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .example-layout>div,.schema-cols>div {min-width:0}
+    .code-toolbar {margin:10px 0 0;padding:7px 11px;background:#f1f4f1;border:1px solid var(--hairline);border-bottom:0;border-radius:7px 7px 0 0;font-size:13px;min-height:44px}
+    .codebox {border-radius:0 0 7px 7px}
+    .codebox code {font-size:13px}
+    .copy {display:inline-flex;align-items:center;gap:6px;min-height:30px;color:var(--ink);background:var(--canvas);border:1px solid #cad5cd;border-radius:5px;font-size:12px;padding:4px 9px}
+    .copy:before {content:"";display:block;width:12px;height:12px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.4'%3E%3Crect x='5' y='5' width='9' height='9' rx='1.5'/%3E%3Cpath d='M3 11H2V2h9v1'/%3E%3C/svg%3E") center/contain no-repeat}
+    .copy:hover {background:#e5eee7}
+    .codebox pre:focus-visible {outline:2px solid #a6beb0;outline-offset:-3px}
+    .schemas {margin-top:44px}
+    .schema-entry:last-of-type {border-bottom:0;padding-bottom:0}
+    .page-footer {margin-top:32px;padding:15px 0 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font-size:12px}
+    .inspector-heading,.inspector-subhead {font-size:14px;font-weight:650}
+    .inspector-label,.inspector-rates span,.status-list li,.coverage,.inspector-note {font-size:13px}
+    .bar-row,.bar-num,.status-number {font-size:12px}
+    .inspector-total {font-family:inherit;font-size:40px;font-weight:650;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+    @media (max-width:1250px) {.endpoint > summary {grid-template-columns: max-content minmax(0,1fr) 22px;gap:10px}.endpoint-summary {grid-column:2;grid-row:2}.endpoint > summary .chevron {grid-column:3;grid-row:1 / span 2}.example-layout.has-request {grid-template-columns:1fr}}
+    @media (max-width:740px) {h1 {font-size:29px}.endpoint > summary {padding:12px;gap:6px 10px}.endpoint-summary {display:block;font-size:13px}.ep-body {padding:15px 12px 18px}.endpoint-metrics {gap:8px;font-size:13px}.endpoint-metrics strong {font-size:15px}.codebox pre {padding:12px;font-size:12px}.codebox code {font-size:12px}.page-footer {display:block}.page-footer span {display:block}.table {min-width:300px}.workspace {padding-inline:16px}}
+    @media (prefers-reduced-motion: reduce) {.endpoint > summary {transition:none}}
+    @media (forced-colors: active) {:root,.nav,.table-scroll,.codebox pre {scrollbar-color:auto}.endpoint[open] > summary {border-bottom:1px solid CanvasText}}
+  </style>
+  <style>
+    /* Улучшения чтения и навигации с сохранением визуальной системы. */
+    .skip-link {position:fixed;top:8px;left:16px;z-index:100;background:var(--canvas);padding:10px 14px;border:2px solid var(--accent);transform:translateY(-150%)}
+    .skip-link:focus {transform:none}
+    .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+    .context-link {color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+    .schema-entry {scroll-margin-top:88px}
+    .section-head {flex-wrap:wrap}
+    .table td,.table th {overflow-wrap:anywhere}
+    .table-scroll:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+    .lede {max-width:72ch}
+    .menu-button {min-height:44px;min-width:44px}
+    .copy {min-height:32px}
+    @media (max-width:740px) {
+      .nav:not(.is-open) {visibility:hidden}
+      .filter input {font-size:16px}
+      .copy {min-height:44px}
+      .endpoint-metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+      .endpoint-metrics span:last-child {grid-column:1 / -1}
+    }
+    @media (prefers-reduced-motion: reduce) {html {scroll-behavior:auto}}
+  </style>
+{% include 'shared-style.html' %}{% include 'editorial-style.html' %}{% include 'studio-style.html' %}{% include 'refined-style.html' %}{% include 'folio-tokens.html' %}{% include 'folio-style.html' %}{% include 'folio-document-style.html' %}<style>{% include 'folio-motion-css.html' %}</style>{% include 'folio-mobile-style.html' %}{% include 'folio-components.html' %}{% include 'folio-code-style.html' %}{% if not preview %}<style>{% include 'folio-export-style.html' %}</style>{% endif %}</head>
+<body class="folio-doc">
+  <a class="skip-link" href="#overview">К содержимому</a>
+  <div class="app">
+    <button type="button" class="doc-menu-button" aria-controls="sidebar" aria-expanded="false">Содержание документации <span aria-hidden="true">+</span></button>
+    <nav id="sidebar" class="nav" aria-label="Навигация по документации">
+      <h2 class="nav-title">Содержание</h2>
+      <div class="filter"><label class="sr-only" for="filterEndpoints">Найти метод API</label><input type="search" id="filterEndpoints" aria-label="Найти метод API" placeholder="Поиск по API"></div>
+      <p id="searchStatus" class="doc-index-status" role="status" hidden></p>
+      <a class="nav-link active" aria-current="location" href="#methods">Все методы</a>
+      {% for group in doc.method_groups %}
+      <details class="method-group" open><summary>{{ group.name }} ({{ group.endpoints|length }})</summary>
+      {% for ep in group.endpoints %}<a class="nav-endpoint" href="#{{ ep.anchor }}" data-endpoint-nav><span class="mini-method is-{{ ep.method|lower }}">{{ ep.method }}</span><span class="mini-route">{{ ep.path }}</span></a>{% endfor %}
+      </details>{% endfor %}
+      
+      {% if doc.schemas %}<a class="nav-link" href="#schemas">Схемы данных</a>{% endif %}
+      {% if not preview and doc.total_requests %}<a class="nav-link" href="#analytics">Статистика</a>{% endif %}
+
+    </nav>
+    <div class="workspace"><div class="workspace-grid">
+      <main class="article" id="overview" tabindex="-1">
+        {% from 'contract-blocks.html' import endpoint_contract,response_contract %}{% from 'document-metadata.html' import metadata_view %}
+        <h1>{{ doc.title }}</h1>
+        <div class="document-meta"><span>Версия {{ doc.version }}</span><span>{% if preview %}Предпросмотр OpenAPI{% else %}Обновлено {{ doc.generated_display }}{% endif %}</span></div>
+        {% if not preview and doc.display_ai_overview %}<p class="lede ai-overview">{{ doc.display_ai_overview }}</p>{% elif doc.description %}<p class="lede">{{ doc.description }}</p>{% endif %}
+        {% if doc.imported_documentation and not preview %}<p class="source">Документация восстановлена из OpenAPI Folio. Происхождение пояснений не проверено.</p>{% endif %}
+        {% if doc.historical_requests and not preview and not doc.public_view %}<details class="doc-contract-info"><summary>Историческая статистика ({{ doc.historical_requests }} запросов)</summary><div class="accordion-content"><p>Импортированный снимок. Не учитывается в текущем журнале и статистике проекта.</p><ul class="doc-values">{% for ep in doc.endpoints %}{% if ep.historical_statistics.count %}<li><strong>{{ ep.method }} {{ ep.path }}</strong>: {{ ep.historical_statistics.count }} запросов, {{ ep.historical_statistics.errors }} ошибок, среднее {{ ep.historical_statistics.avg_ms }} мс. {% for code,n in ep.historical_statistics.status_counts.items() %}HTTP {{ code }}: {{ n }}. {% endfor %}{% if ep.historical_example_statuses %}Примеры статусов: {{ ep.historical_example_statuses|join(', ') }}.{% endif %}{% for observation in ep.historical_observations %} {{ observation.text }}{% endfor %}</li>{% endif %}{% endfor %}</ul></div></details>{% endif %}
+        <div class="doc-info">
+        {% if doc.base_url %}<div class="doc-address"><span>Адрес API</span><div class="doc-address-value"><code>{{ doc.base_url }}</code><button type="button" class="doc-address-copy" aria-label="Копировать адрес API">Копировать</button></div></div>{% endif %}
+        </div>
+        {% if doc.total_requests %}<div class="meta-line" aria-label="Сводка"><span><strong>{{ doc.endpoints|length }}</strong> {{ ru_plural(doc.endpoints|length,"метод","метода","методов") }}</span><span><strong>{{ doc.total_requests }}</strong> {{ ru_plural(doc.total_requests,"запрос","запроса","запросов") }} в выборке</span><span><strong>{{ doc.error_requests }}</strong> {{ ru_plural(doc.error_requests,"ошибка","ошибки","ошибок") }}</span></div>{% endif %}
+        {% if doc.display_warnings %}<details class="doc-warning"><summary>Замечания к спецификации ({{ doc.display_warnings|length }})</summary><div class="accordion-content doc-warning-items">{% for text in doc.display_warnings %}<div class="doc-warning-item"><span class="doc-warning-icon" aria-hidden="true">!</span><div>{% if text.startswith("Если абсолютный адрес не указан") %}<strong>Не указан абсолютный адрес API</strong><p>Если адрес не указан на уровне метода или пути, выберите его вручную.</p>{% else %}<p>{{ text }}</p>{% endif %}</div></div>{% endfor %}</div></details>{% endif %}
+        {{ metadata_view(doc) }}
+        {% if doc.display_notes %}<details class="doc-contract-info"><summary>Особенности контракта</summary><div class="accordion-content"><ul class="doc-values">{% for text in doc.display_notes %}<li>{{ text }}</li>{% endfor %}</ul></div></details>{% endif %}
+        <hr class="main-divider">
+        <section id="methods" class="section">
+          <div class="section-head"><h2>Методы API</h2><span class="section-count" data-method-count>{{ doc.endpoints|length }} {{ ru_plural(doc.endpoints|length,"метод","метода","методов") }}</span></div>
+          <div class="endpoint-list">
+            {% for ep in doc.endpoints %}
+            <details class="endpoint" id="{{ ep.anchor }}" data-endpoint="{{ ep.method }} {{ ep.path }} {{ ep.summary }} {{ ep.group }}">
+              <summary><span class="http-method is-{{ ep.method|lower }}">{{ ep.method }}</span><span class="route">{{ ep.path }}</span><span class="endpoint-summary">{{ ep.summary or 'Описание метода' }}</span><svg class="chevron" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="ep-body ep-structured"><span id="{{ ep.legacy_anchor }}" class="legacy-anchor" aria-hidden="true"></span>
+
+                {% if not preview and doc.ai_failures and ep.description_source == 'openapi' %}<p class="source">Описание из OpenAPI</p>{% endif %}{% if ep.description and ep.description != ep.summary %}<p class="ep-description">{{ ep.description }}</p>{% elif not ep.summary %}<p class="ep-description">Нет описания в OpenAPI.</p>{% endif %}
+
+                <div class="ep-tabs" role="group" aria-label="Разделы метода"><button type="button" data-ep-tab="request">Запрос</button>{% if not preview %}<button type="button" data-ep-tab="response">Ответы</button>{% endif %}<button type="button" data-ep-tab="examples">Примеры</button>{% if not preview and not doc.public_view %}<button type="button" data-ep-tab="activity">Активность</button>{% endif %}</div>
+                <section class="ep-panel ep-contract" data-ep-panel="request">
+                {{ endpoint_contract(ep, preview) }}
+                
+                
+                {% if ep.parameters %}<h3 class="subhead">Параметры запроса</h3>{% endif %}
+                {% if ep.parameters %}
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Параметры {{ ep.method }} {{ ep.path }}"><table class="table"><thead><tr><th>Имя</th><th>Расположение</th><th>Тип</th><th>Обязательный</th><th>Описание</th></tr></thead><tbody>{% for p in ep.parameters %}<tr><td><code>{{ p.name }}</code></td><td>{{ p['in'] }}</td><td>{{ p.type or 'Нет данных' }}</td><td>{{ 'Да' if p.required else 'Нет' }}</td><td>{{ p.description or ep.ai_parameters.get(loop.index0|string) or 'Нет данных' }}{% if p.description and ep.ai_parameters.get(loop.index0|string) and ep.ai_parameters.get(loop.index0|string) != p.description %}<small class="field-desc">{{ ep.ai_parameters.get(loop.index0|string) }}</small>{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+                {% endif %}
+                {% if ep.request_details %}{% if ep.request_details.description %}<p class="subtle">{{ ep.request_details.description }}</p>{% endif %}<p class="subtle">Тело запроса: <code>{{ ep.request_details.content_type }}</code>, {{ 'обязательное' if ep.request_details.required else 'необязательное' }}.{% if ep.request_details.schema.required and not ep.request_details.schema.properties %} Обязательные поля: {% for field in ep.request_details.schema.required %}<code>{{ field }}</code>{% if not loop.last %}, {% endif %}{% endfor %}.{% endif %} <a class="context-link" href="#schema-{{ ep.anchor }}-request">Посмотреть схему запроса</a>.</p>{% endif %}
+                {% if ep.request_details and ep.request_details.schema.properties %}<h3 class="subhead">Поля запроса</h3><div class="table-scroll" tabindex="0" role="region" aria-label="Поля тела запроса"><table class="table"><thead><tr><th>Поле</th><th>Тип</th><th>Обязательное</th></tr></thead><tbody>{% for name,field in ep.request_details.schema.properties.items() %}<tr><td><code>{{ name }}</code>{% if field.description %}<small class="field-desc">{{ field.description }}</small>{% endif %}{% if ep.ai_fields.get(name) and ep.ai_fields.get(name) != field.description %}<small class="field-desc">{{ ep.ai_fields.get(name) }}</small>{% endif %}</td><td>{{ field.type or 'Не указан' }}</td><td>{{ 'Да' if name in ep.request_details.schema.required|default([]) else 'Нет' }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}                {% if not preview and ep.ai_nested_fields %}<h3 class="subhead">Вложенные поля запроса</h3><div class="table-scroll" tabindex="0" role="region" aria-label="Вложенные поля запроса"><table class="table"><thead><tr><th>Путь</th><th>Описание</th></tr></thead><tbody>{% for field in ep.ai_nested_fields %}<tr><td><code>{{ field.path }}</code></td><td>{{ field.description }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+</section>{% if not preview %}<section class="ep-panel" data-ep-panel="response"><h3 class="subhead">Ответы по OpenAPI</h3>
+                {% if ep.response_details %}
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Ответы {{ ep.method }} {{ ep.path }}"><table class="table"><thead><tr><th>Статус</th><th>Описание</th><th>Тело ответа</th></tr></thead><tbody>{% for response in ep.response_details %}<tr><td><span class="http-status{% if response.status.isdigit() and response.status|int < 400 %} ok{% endif %}">{{ response.status }}</span></td><td>{{ response.description or ep.ai_responses.get(response.status) or 'Нет данных' }}{% if response.description and ep.ai_responses.get(response.status) %}<small class="field-desc">{{ ep.ai_responses.get(response.status) }}</small>{% endif %}</td><td>{% if response.body %}<a class="context-link" href="#schema-{{ ep.anchor }}-response-{{ response.status }}"><code>{{ response.body.schema.type or 'JSON' }}</code>: схема</a>{% else %}Нет данных{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+                {% else %}<p class="subtle">Ответы не указаны.</p>{% endif %}{{ response_contract(ep, preview) }}{% endif %}
+                {% if not preview and ep.ai_context_compacted %}<p class="subtle">Контекст для пояснений сокращён. Сведения из OpenAPI сохранены.</p>{% endif %}
+                {% if not preview and ep.ai_response_fields %}<h3 class="subhead">Поля ответов</h3><div class="table-scroll" tabindex="0" role="region" aria-label="Поля ответов"><table class="table"><thead><tr><th>HTTP</th><th>Путь</th><th>Описание</th></tr></thead><tbody>{% for field in ep.ai_response_fields %}<tr><td>{{ field.code }}</td><td><code>{{ field.path }}</code></td><td>{{ field.description }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+{% if not preview %}</section>{% endif %}<section class="ep-panel ep-examples" data-ep-panel="examples"><h3 class="subhead">Пример запроса</h3><p class="subtle">Шаблон curl. Подставьте свои данные; запрос не выполнялся.{% if "https://api.example.com" in ep.curl %} api.example.com обозначает условный адрес.{% endif %}</p><div class="code-toolbar"><span>curl</span><button type="button" class="copy">Копировать</button></div><div class="codebox"><pre tabindex="0"><code>{{ ep.curl }}</code></pre></div>{% if ep.request_body_template is not none and "@request-body.json" in ep.curl %}<p class="subtle">Сохраните шаблон в request-body.json и замените значения по схеме. Это не проверенный запрос.</p><div class="code-toolbar"><span>request-body.json</span><button type="button" class="copy">Копировать</button></div><div class="codebox"><pre tabindex="0"><code>{{ ep.request_body_template|tojson(indent=2) }}</code></pre></div>{% endif %}{% if not doc.public_view %}<h3 class="subhead">Реальные примеры</h3>{% endif %}
+                {% if preview %}<p class="subtle">Примеры будут добавлены при создании документации.</p>{% elif ep.examples %}
+                  {% for example in ep.examples %}
+                  <div class="example-block"><div class="example-caption">Фактический HTTP {{ example.status }}{% if example.validation is defined and example.validation != "valid" %} (контракт проверен не полностью){% endif %}{% if not loop.first %}, пример {{ loop.index }}{% endif %}</div>
+                    <div class="example-layout{% if example.request is not none %} has-request{% endif %}">
+                      {% if example.request is not none %}<div><div class="code-toolbar"><span>Запрос (JSON)</span><button type="button" class="copy" aria-label="Копировать JSON запроса">Копировать</button></div><div class="codebox"><pre tabindex="0" aria-label="Прокручиваемый блок JSON"><code>{{ example.request|tojson(indent=2) }}</code></pre></div></div>{% endif %}
+                      {% if example.status|string == '204' %}<p class="subtle">HTTP 204: тело ответа отсутствует.</p>{% elif example.response is none %}<p class="subtle">Зафиксирован только HTTP-статус.</p>{% else %}<div><div class="code-toolbar"><span>Ответ (JSON)</span><button type="button" class="copy" data-copy="json" aria-label="Копировать JSON ответа">Копировать</button></div><div class="codebox"><pre tabindex="0" aria-label="Прокручиваемый блок JSON"><code>{{ example.response|tojson(indent=2) }}</code></pre></div></div>{% endif %}
+                    </div>
+                    {% if ep.ai_examples.get(loop.index0) %}<p class="subtle ai-example-note">{{ ep.ai_examples.get(loop.index0) }}</p>{% endif %}
+                  </div>
+                  {% endfor %}
+                {% else %}<p class="subtle">Реальные примеры пока отсутствуют.</p>{% endif %}
+</section>{% if not preview and not doc.public_view %}<section class="ep-panel" data-ep-panel="activity">                {% if ep.count and not preview %}<div class="endpoint-metrics"><span>Вызовов: <strong>{{ ep.count }}</strong></span><span>Ошибок HTTP: <strong>{{ ep.errors }} ({{ ep.error_pct|string|replace(".",",") }}%)</strong></span><span>Среднее время: <strong>{% if ep.count %}{{ ep.avg_ms|string|replace(".",",") }} мс{% else %}Нет замеров{% endif %}</strong></span></div>{% endif %}                {% if not preview and ep.observations %}<h3 class="subhead">Наблюдения по журналу</h3><div class="doc-observations">{% for fact in ep.observations %}{% if fact.kind != 'contract_violation' %}<div class="doc-observation">{{ fact.text }}{% if ep.ai_observations.get(loop.index0) %}<small class="field-desc">{{ ep.ai_observations.get(loop.index0) }}</small>{% endif %}</div>{% endif %}{% endfor %}{% for direction,label in [('request','Тело запроса'),('response','Тело ответа'),('contract','Контракт')] %}{% set findings = ep.contract_findings|default([])|rejectattr('code','equalto','status')|list %}{% set group = findings|selectattr('direction','equalto',direction)|list if direction != 'contract' else findings|rejectattr('direction','in',['request','response'])|list %}{% if group %}<div class="doc-observation-group"><h4 class="doc-observation-heading">{{ label }}</h4>{% for finding in group %}<div class="doc-observation-row"><code>{{ finding.path }}</code><span>{{ finding.label }}</span><span class="doc-observation-count">{{ finding.count }} {{ ru_plural(finding.count,"запись","записи","записей") }}</span></div>{% endfor %}</div>{% endif %}{% endfor %}{% set extra = namespace(items=[]) %}{% for fact in ep.observations %}{% if fact.kind == 'contract_violation' and ep.ai_observations.get(loop.index0) %}{% set extra.items = extra.items + [ep.ai_observations.get(loop.index0)] %}{% endif %}{% endfor %}{% if extra.items %}<details class="doc-observation-notes"><summary>Дополнительные пояснения</summary><div class="accordion-content">{% for note in extra.items %}<p class="subtle">{{ note }}</p>{% endfor %}</div></details>{% endif %}</div>{% endif %}
+                {% if not preview and ep.status_counts %}
+                <h3 class="subhead">Фактические HTTP-статусы:</h3>
+                <div class="status-inline">{% for status,quantity in ep.status_counts.items() %}<span>{{ status }}: {{ quantity }}</span>{% endfor %}</div>
+                {% endif %}
+{% if not ep.count %}<p class="subtle">Запросы к методу пока не зарегистрированы.</p>{% endif %}</section>{% endif %}              </div>
+            </details>
+            {% endfor %}
+          </div>
+          <div id="noResults" class="doc-empty" hidden>Методы не найдены. <button type="button" data-clear-doc-search>Очистить поиск</button></div>
+        </section>
+        <section id="schemas" class="schemas section"{% if not doc.schemas %} hidden{% endif %}>
+          <div class="section-head"><h2>Схемы данных</h2></div>
+          
+          {% for name,schema in doc.schemas|default({})|dictsort %}
+          <div class="schema-entry"><h3>{{ name }}</h3><div class="code-toolbar"><span>Общая модель OpenAPI</span><button type="button" class="copy">Копировать</button></div><div class="codebox"><pre tabindex="0"><code>{{ schema|tojson(indent=2) }}</code></pre></div></div>
+          {% else %}<p class="subtle">Схемы доступны в описании методов.</p>{% endfor %}
+        </section>
+        {% if doc.unknown_routes %}<section class="section"><h2>Запросы вне OpenAPI</h2><p class="subtle">До 100 записей. OpenAPI не изменяется автоматически.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Запросы вне OpenAPI"><table class="table"><thead><tr><th>Метод</th><th>Путь</th><th>Статус</th></tr></thead><tbody>{% for row in doc.unknown_routes %}<tr><td>{{ row.method }}</td><td>{{ row.path }}</td><td>{{ row.status }}</td></tr>{% endfor %}</tbody></table></div></section>{% endif %}
+      {% if not preview and doc.total_requests %}<aside id="analytics" class="inspector" aria-label="Статистика API">
+        <h2 class="inspector-heading">Статистика использования API</h2>
+        <div class="inspector-total">{{ doc.total_requests }}</div><div class="inspector-label">Запросов в выборке</div>
+        <div class="inspector-rates"><div><strong>{{ doc.successful_requests }}</strong><span>Успешных ({{ doc.success_pct }}%)</span></div><div><strong>{{ doc.error_requests }}</strong><span>Ошибок ({{ doc.error_pct }}%)</span></div></div>
+        <hr class="inspector-rule">
+        <h3 class="inspector-subhead">Запросы по методам</h3>
+        {% for item in doc.method_breakdown %}
+        <div class="bar-row"><span class="bar-label is-{{ item.method|lower }}">{{ item.method }}</span><div class="bar-track"><div class="bar-fill" style="width:{{ item.pct }}%"></div></div><span class="bar-num">{{ item.count }}</span></div>
+        {% else %}<p class="inspector-note">Пока нет запросов.</p>{% endfor %}
+        <hr class="inspector-rule">
+        <h3 class="inspector-subhead">Коды ответов</h3>
+        <ul class="status-list">{% for item in doc.status_breakdown %}<li><span class="status-label">{{ item.label }}</span><span class="status-number">{{ item.count }} ({{ item.pct }}%)</span></li>{% else %}<li>Нет зарегистрированных ответов.</li>{% endfor %}</ul>
+        {% if doc.possibly_truncated %}<p class="inspector-note">Статистика по последним {{ doc.sample_limit }} записям.</p>{% endif %}
+      </aside>{% endif %}
+        <footer class="page-footer"><span>Документация создана в Folio{% if not preview %}. {{ doc.source_note }}{% endif %}</span></footer>
+      </main>
+    </div></div>
+  </div>
+  <p id="copyStatus" class="sr-only" role="status"></p>
+  <script>
+  {% include 'folio-document-script.html' %}
+  folioDocument(document,{standalone:true});
+  </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{# Стили блоков кода. #}<style id="folioCodeStyle">
+.folio-code-block {background:var(--code,#252826);color:var(--code-ink,#f5f5f1);border-radius:8px;min-width:0;margin:8px 0 12px;overflow:hidden;}
+.folio-code-block .folio-code-head {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 12px;border-bottom:1px solid #ffffff20;font:12px/1.4 var(--font-code,monospace);color:#cbd2cb;}
+.folio-code-block .folio-code-copy:is(button),.folio-doc .folio-code-block .folio-code-copy:is(button){margin:0;min-height:30px;padding:5px 9px;background:transparent;border:1px solid transparent;color:#eef2ee;font:500 12px/1.4 var(--font-ui,sans-serif);white-space:nowrap;}
+.folio-code-block .folio-code-copy:hover {background:#ffffff18;}.folio-code-block .folio-code-copy:focus-visible {outline:2px solid #d6e2d6;outline-offset:-2px;}
+.folio-code-block pre:is(pre),.folio-doc .article .folio-code-block pre:is(pre),#requestDialog .folio-code-block pre:is(pre){background:transparent!important;color:inherit!important;border:0;margin:0!important;padding:14px!important;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;max-width:100%;font:12px/1.65 var(--font-code,monospace);border-radius:0;}
+.folio-code-block code{color:inherit;background:transparent;white-space:inherit;overflow-wrap:inherit;}.folio-code-block .json-key{color:#e4e8e2}.folio-code-block .json-str{color:#afc9a5}.folio-code-block .json-num{color:#b9d2e8}.folio-code-block .json-bool{color:#e6c6a1}.folio-code-block .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.folio-doc .article .codebox:has(.folio-code-block){background:transparent;border:0;overflow:visible;}.folio-doc .article .codebox .folio-code-block{margin:0;}
+.folio-code-block,.folio-code-block pre,.folio-doc .article .folio-code-block pre,#requestDialog .folio-code-block pre {color-scheme:dark;scrollbar-width:thin;scrollbar-color:#707b72 #252826;}
+.folio-code-block pre::-webkit-scrollbar{width:9px;height:9px}.folio-code-block pre::-webkit-scrollbar-track,.folio-code-block pre::-webkit-scrollbar-corner{background:#252826}.folio-code-block pre::-webkit-scrollbar-thumb{background:#707b72;border:2px solid #252826;border-radius:8px}
+@media(max-width:740px){.folio-code-block .folio-code-copy:is(button){min-height:44px;}}
+/* Сохраняем разделение после замены исходных панелей инструментов кода. */
+.folio-doc .article .codebox:has(.folio-code-block)+.codebox:has(.folio-code-block){margin-top:12px;}
+/* Переопределяем прежние правила ep-panel/schema, включая импортированные документы. */
+.folio-doc .article .codebox .folio-code-block:has(>.doc-code-expand)>pre{max-height:220px;}
+.folio-doc .article .codebox .folio-code-block.code-expanded:has(>.doc-code-expand)>pre{max-height:none;}
+@media print{body.folio-doc .article .codebox .folio-code-block:has(>.doc-code-expand)>pre{max-height:none!important;overflow:visible!important;}}
+</style>

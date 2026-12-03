@@ -1,0 +1,157 @@
+openapi: 3.0.3
+info:
+  title: JSONPlaceholder — демонстрация Folio
+  version: 1.1.0
+  description: Учебная спецификация публичного тестового REST API. Запись и изменение
+    данных имитируются сервером.
+servers:
+- url: https://jsonplaceholder.typicode.com
+paths:
+  /posts:
+    get:
+      tags:
+      - Публикации
+      summary: Получить список публикаций
+      parameters:
+      - name: userId
+        in: query
+        required: false
+        schema: &id002
+          type: integer
+      responses:
+        '200':
+          description: Список публикаций
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Post'
+    post:
+      tags:
+      - Публикации
+      summary: Создать публикацию (имитация)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PostCreate'
+      responses:
+        '201':
+          description: Созданная публикация
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Post'
+  /posts/{id}:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      description: Идентификатор записи
+      schema:
+        type: integer
+        minimum: 1
+    get:
+      tags:
+      - Публикации
+      summary: Получить публикацию по ID
+      responses:
+        '200':
+          description: Публикация
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Post'
+        '404':
+          description: Запись не найдена
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+    patch:
+      tags:
+      - Публикации
+      summary: Изменить отдельные поля публикации (имитация)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PostPatch'
+      responses:
+        '200':
+          description: Измененная публикация
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Post'
+  /users/{id}:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      description: Идентификатор записи
+      schema:
+        type: integer
+        minimum: 1
+    get:
+      tags:
+      - Пользователи
+      summary: Получить пользователя по ID
+      responses:
+        '200':
+          description: Пользователь
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  name: &id001
+                    type: string
+                  username: *id001
+                  email:
+                    type: string
+                    format: email
+        '404':
+          description: Запись не найдена
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+components:
+  schemas:
+    Post:
+      type: object
+      required:
+      - id
+      - userId
+      - title
+      - body
+      properties:
+        id: *id002
+        userId: *id002
+        title: &id003
+          type: string
+        body: *id003
+    PostCreate:
+      type: object
+      required:
+      - userId
+      - title
+      - body
+      properties:
+        userId: *id002
+        title: *id003
+        body: *id003
+    PostPatch:
+      type: object
+      properties:
+        userId: *id002
+        title: *id003
+        body: *id003

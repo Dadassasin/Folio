@@ -1,0 +1,49 @@
+{# Управляет раскрытием методов и вкладками документации. #}{% include 'folio-code-script.html' %}
+/* Общие изолированные взаимодействия документа. Скрипты сохранённых документов не выполняются. */
+function folioDocument(root,{standalone=false}={}){
+  const q=s=>root.querySelector(s),all=s=>[...root.querySelectorAll(s)];
+  const nav=q('#sidebar'),search=q('#filterEndpoints'),items=all('[data-endpoint]'),links=all('[data-endpoint-nav]'),groups=all('.method-group'),status=q('#searchStatus'),empty=q('#noResults'),count=q('[data-method-count]'),menu=q('.doc-menu-button');
+  if(!nav||!search)return;
+  function selectTab(ep,key){for(const button of ep.querySelectorAll('[data-ep-tab]')){const on=button.dataset.epTab===key;button.setAttribute('aria-pressed',String(on));}for(const panel of ep.querySelectorAll('[data-ep-panel]'))panel.hidden=panel.dataset.epPanel!==key;}
+  for(const ep of items){const tabs=[...ep.querySelectorAll('[data-ep-tab]')];if(!tabs.length)continue;for(const button of tabs)button.addEventListener('click',()=>selectTab(ep,button.dataset.epTab));selectTab(ep,tabs[0].dataset.epTab);}
+  const groupState=new Map();let searching=false;
+  const setMenu=open=>{nav.classList.toggle('is-open',open);if(menu){menu.setAttribute('aria-expanded',String(open));menu.querySelector('span').textContent=open?'-':'+';}};
+  const mobile=matchMedia('(max-width:740px)');
+  setMenu(false);menu?.addEventListener('click',()=>setMenu(!nav.classList.contains('is-open')));
+  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobile.matches&&nav.classList.contains('is-open')){setMenu(false);menu?.focus();}});
+  const originalCount=count?.textContent;
+  const normalize=text=>String(text).toLocaleLowerCase('ru').replace(/ё/g,'е').replace(/\s+/g,' ').trim();
+  const searchIndex=new Map(items.map(item=>[item,normalize(item.dataset.endpoint+' '+item.textContent)]));
+  function filter(){const query=normalize(search.value);let visible=0;
+    if(query&&!searching){groups.forEach(g=>groupState.set(g,g.open));searching=true;}
+    if(!query&&searching){groups.forEach(g=>g.open=groupState.get(g));groupState.clear();searching=false;}
+    const matching=new Set();for(const item of items){const match=query.split(' ').every(word=>searchIndex.get(item).includes(word));item.hidden=!match;if(match){visible++;matching.add(item.id);}}
+    links.forEach(a=>a.hidden=!matching.has(a.getAttribute('href').slice(1)));
+    groups.forEach(g=>{g.hidden=query!==''&&![...g.querySelectorAll('[data-endpoint-nav]')].some(a=>!a.hidden);if(query&&!g.hidden)g.open=true;});
+    if(empty)empty.hidden=visible!==0;if(status){status.hidden=!query;status.textContent=query?`Найдено: ${visible} из ${items.length}`:'';}if(count)count.textContent=query?`${visible} из ${items.length}`:originalCount;
+  }
+  search.addEventListener('input',filter);q('[data-clear-doc-search]')?.addEventListener('click',()=>{search.value='';filter();if(mobile.matches)setMenu(true);search.focus();});
+  function resolve(id){return root.getElementById?.(id)||all('[id]').find(n=>n.id===id);}
+  function select(id,scroll=true){let dest=resolve(id);if(!dest)return false;
+    if(dest.matches('.legacy-anchor'))dest=dest.closest('[data-endpoint]');
+    const ep=dest.closest('[data-endpoint]');if(ep?.hidden){search.value='';filter();}const panel=dest.closest('[data-ep-panel]');if(panel&&ep)selectTab(ep,panel.dataset.epPanel);
+    if(dest.matches('.method-schemas'))dest.querySelector('details')?.setAttribute('open','');
+    for(let n=dest;n&&n!==root;n=n.parentNode)if(n.tagName==='DETAILS')n.open=true;
+    const key=ep?.id||dest.id;nav.querySelectorAll('a').forEach(a=>{const active=a.getAttribute('href')==='#'+key;a.classList.toggle('active',active);if(active){a.setAttribute('aria-current','location');const group=a.closest('.method-group');if(group)group.open=true;}else a.removeAttribute('aria-current');});
+    if(scroll){if(mobile.matches){nav.classList.add('jump-close');setMenu(false);nav.getBoundingClientRect();}dest.setAttribute('tabindex','-1');dest.focus({preventScroll:true});const header=document.querySelector('.site-header');const h=header&&['sticky','fixed'].includes(getComputedStyle(header).position)?header.getBoundingClientRect().height:0;const jump=()=>window.scrollTo({top:Math.max(0,window.scrollY+dest.getBoundingClientRect().top-h-16),behavior:mobile.matches||matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});if(mobile.matches)requestAnimationFrame(()=>{jump();nav.classList.remove('jump-close');});else jump();}return true;
+  }
+  root.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!a.getAttribute('href'))return;const id=a.getAttribute('href').slice(1);if(!resolve(id))return;e.preventDefault();if(standalone){try{history.pushState(null,'','#'+id);}catch{}}select(id);});
+  if(standalone){const reveal=()=>{if(location.hash){try{select(decodeURIComponent(location.hash.slice(1)));}catch{}}else select('overview',false);};window.addEventListener('hashchange',reveal);window.addEventListener('popstate',reveal);if(location.hash)reveal();}
+  // Нативный details меняет состояние немедленно; CSS обрабатывает оба направления и отмену переходов.
+  items.forEach(item=>{const summary=item.querySelector('summary');if(!summary)return;
+    summary.addEventListener('click',()=>{if(!item.open)requestAnimationFrame(()=>{if(item.open)select(item.id,false);});});
+  });
+  all('.codebox pre').forEach(pre=>{const box=pre.parentElement,toolbar=box.previousElementSibling?.matches('.code-toolbar')?box.previousElementSibling:null;const raw=pre.textContent.trim();const label=toolbar?.querySelector('span')?.textContent||'';const language=label==='curl'||raw.startsWith('curl ')?'curl':/^[\[{]/.test(raw)?'json':'';const button=toolbar?.querySelector('button.copy');const wrap=folioCodeBlock(pre,language,label,button);if(raw.split("\n").length>12||raw.length>1000){const toggle=document.createElement("button");toggle.type="button";toggle.className="doc-code-expand";toggle.textContent="Развернуть код";toggle.setAttribute("aria-expanded","false");toggle.addEventListener("click",()=>{const open=wrap.classList.toggle("code-expanded");toggle.setAttribute("aria-expanded",String(open));toggle.textContent=open?"Свернуть код":"Развернуть код";});wrap.append(toggle);}toolbar?.remove();});
+  all('.doc-address-copy').forEach(button=>folioBindCopy(button,button.parentElement.querySelector('code'),q('#copyStatus')));
+  if(standalone){
+    let printState=null;
+    window.addEventListener('beforeprint',()=>{if(printState)return;printState={details:all('details').map(n=>[n,n.open]),hidden:all('[data-endpoint],[data-ep-panel]').map(n=>[n,n.hidden])};printState.details.forEach(([n])=>n.open=true);printState.hidden.forEach(([n])=>n.hidden=false);});
+    window.addEventListener('afterprint',()=>{if(!printState)return;printState.details.forEach(([n,v])=>n.open=v);printState.hidden.forEach(([n,v])=>n.hidden=v);printState=null;});
+  }
+  return {select,filter};
+}

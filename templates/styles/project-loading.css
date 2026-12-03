@@ -1,0 +1,30 @@
+/* Стили состояний загрузки и ошибок проекта. */
+
+#application[data-project-load="pending"] > :is(.project-head,.project-local-tabs,.mobile-section,.columns),#application[data-project-load="failed"] > :is(.project-head,.project-local-tabs,.mobile-section,.columns),#application:not([data-project-load="pending"]) > #projectSkeleton{display:none!important}
+#application[data-project-load="pending"] > #projectSkeleton{display:block}
+.folio-skeleton[hidden]{display:none!important}
+.folio-skeleton{min-width:0;pointer-events:none;user-select:none;--sk-base:#e9ebe8;--sk-shine:#f3f4f2}
+.folio-skeleton .sk-bar{display:block;max-width:100%;height:13px;border-radius:5px;background:var(--sk-base);background-image:linear-gradient(100deg,transparent 25%,var(--sk-shine) 50%,transparent 75%);background-size:240% 100%;animation:folio-skeleton-wave 1.65s ease-in-out infinite}
+@keyframes folio-skeleton-wave{from{background-position:140% 0}to{background-position:-140% 0}}
+.sk-heading,.sk-publication{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}.sk-title-group{flex:1;min-width:0}.folio-skeleton .sk-title{width:350px;height:34px;margin-bottom:10px}.folio-skeleton .sk-subtitle{width:108px;height:14px}.sk-buttons{display:flex;gap:8px;align-items:center}.sk-buttons .sk-bar{width:110px;height:36px;border-radius:6px}.sk-heading .sk-buttons .sk-bar:last-child{width:215px}.sk-tabs{display:flex;gap:28px;border-bottom:1px solid var(--line,#dedfdb);padding:12px 0 15px;margin-bottom:24px}.sk-tabs .sk-bar{width:100px;height:14px}.sk-tabs .sk-bar:last-child{width:76px}.sk-publication>div:first-child .sk-bar{width:118px;margin-bottom:8px}.sk-publication>div:first-child .sk-bar:last-child{width:180px;height:12px}.sk-publication .sk-buttons .sk-bar{width:70px;height:34px}.sk-document{display:grid;grid-template-columns:minmax(0,224px) minmax(0,1fr);gap:32px;align-items:start;min-width:0}.sk-sidebar{padding:10px 0;min-width:0}.folio-skeleton .sk-nav-title{height:20px;width:62%;margin-bottom:20px}.folio-skeleton .sk-search{height:36px;width:100%;margin-bottom:16px}.sk-nav-row{display:flex;align-items:center;gap:8px;margin:0 0 15px;min-width:0}.sk-nav-row .sk-method{width:40px;height:17px;flex:none}.sk-article{min-width:0;border:1px solid var(--line,#dedfdb);border-radius:10px;padding:32px;background:var(--surface,#fff)}.folio-skeleton .sk-article-title{width:45%;height:22px;margin-bottom:18px}.folio-skeleton .sk-line{width:93%;margin-bottom:10px}.folio-skeleton .sk-short{width:67%}.folio-skeleton .sk-address{height:42px;width:100%;margin:24px 0 28px}.folio-skeleton .sk-section{height:23px;width:155px;margin-bottom:14px}.sk-endpoint{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,.85fr);gap:12px;align-items:center;min-height:55px;padding:12px 14px;border:1px solid var(--line,#dedfdb);border-radius:7px;margin-bottom:6px}.sk-endpoint .sk-method{width:48px;height:22px}.sk-endpoint .sk-description{width:88%}
+@media(max-width:1150px){.sk-document{grid-template-columns:190px minmax(0,1fr);gap:22px}.sk-article{padding:24px}.sk-endpoint{grid-template-columns:48px minmax(0,1fr)}.sk-endpoint .sk-description{grid-column:2;width:70%}}
+@media(max-width:740px){.sk-document{display:block}.sk-sidebar{display:none}.sk-article{padding:16px}.sk-heading,.sk-publication{flex-wrap:wrap}.sk-heading .sk-buttons{width:100%}.sk-heading .sk-buttons .sk-bar:last-child{flex:1}.folio-skeleton .sk-title{width:min(270px,75vw);height:30px}.sk-tabs{margin-bottom:18px}.sk-endpoint{padding:10px;gap:8px}.sk-publication .sk-buttons{flex-wrap:wrap}.sk-publication .sk-buttons .sk-bar{width:65px}}
+@media(prefers-reduced-motion:reduce){.folio-skeleton .sk-bar{animation:none;background-image:none}}
+
+/* Загрузка главной использует ту же сетку, список и отступы, что и настоящие карточки. */
+#projectsHome .sk-home-overview .sk-bar{height:13px}
+#projectsHome .sk-home-overview .sk-home-number,.home-skeleton .sk-home-number{width:34px;height:24px}
+#projectsHome .sk-home-tools{display:flex;align-items:center}
+.home-skeleton .sk-home-search{height:42px;flex:1;min-width:0}
+.home-skeleton .sk-home-sort{width:174px;height:42px}
+.home-skeleton .sk-home-view{width:78px;height:42px}
+.home-skeleton .sk-home-count{width:58px;margin:0 0 12px}
+.home-skeleton .sk-home-icon{width:36px;height:36px}
+.home-skeleton .sk-home-name{height:20px;margin-bottom:9px}
+.home-skeleton .sk-home-description{width:90%;margin-bottom:9px}
+.home-skeleton .sk-home-version{width:88px;height:12px}
+.home-skeleton .sk-home-metric{width:62px;height:12px;margin-top:3px}
+.home-skeleton .home-card-status{width:100%}
+.home-skeleton .sk-home-state{width:137px}
+.home-skeleton .sk-home-date{width:170px;height:12px}
+@media(max-width:680px){ #projectsHome .sk-home-tools{flex-wrap:wrap}.home-skeleton .sk-home-search{flex-basis:100%}.home-skeleton .sk-home-sort{flex:1}.home-skeleton .sk-home-view{flex:none}.home-skeleton .sk-home-overview .sk-bar{max-width:100%}}

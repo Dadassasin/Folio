@@ -1,0 +1,39 @@
+﻿ЭТАП 2. СБОР ЧЕРЕЗ ПРОКСИ
+
+В проекте JSONPlaceholder открой «Сбор запросов» → «Через прокси». Подключи прокси к https://jsonplaceholder.typicode.com.
+Выполни команду и вставь полный адрес прокси из Folio (до /proxy/ID_ПРОЕКТА включительно, без /posts), нажми Enter.
+
+$proxy = (Read-Host "Folio proxy URL").TrimEnd('/')
+
+Сначала скопируй и выполни следующую строку. PowerShell остановится и попросит нажать Enter. Только после этого скопируй полный ключ проекта JSONPlaceholder из Folio, вернись в PowerShell и нажми Enter (НЕ вставляй ключ в консоль). Команда сама прочитает буфер обмена.
+
+Read-Host "Copy JSONPlaceholder key from Folio, then press Enter (do not paste)" | Out-Null; $key = ([string](Get-Clipboard -Raw)).Trim(); if ($key -cmatch '^[A-Za-z0-9_-]{43}$') { Write-Host "Key format OK: $($key.Length) characters" } else { Remove-Variable key -ErrorAction SilentlyContinue; throw 'Wrong key format. Copy the full 43-character Folio key and retry.' }
+
+Ожидается: Key format OK: 43 characters. Это проверка формата, а не проверка действительности ключа. Если возникла ошибка, повтори эту строку. Ключ не выводится на экран. Не копируй следующую команду, пока не нажал Enter.
+
+2. GET – получение публикации (ожидается HTTP 200)
+
+curl.exe -i -sS --max-time 25 -H "X-Folio-Proxy-Key: $key" "$proxy/posts/1"
+
+3. GET – получение другой публикации (HTTP 200)
+
+curl.exe -i -sS --max-time 25 -H "X-Folio-Proxy-Key: $key" "$proxy/posts/2"
+
+4. GET – несуществующая публикация (HTTP 404)
+
+curl.exe -i -sS --max-time 25 -H "X-Folio-Proxy-Key: $key" "$proxy/posts/101"
+
+5. POST – создание публикации (HTTP 201)
+
+'{"title":"Folio demonstration","body":"New test post","userId":1}' | curl.exe -i -sS --max-time 25 -X POST -H "X-Folio-Proxy-Key: $key" -H "Content-Type: application/json" --data-binary '@-' "$proxy/posts"
+
+6. PATCH – изменение публикации (HTTP 200)
+
+'{"title":"Updated via Folio"}' | curl.exe -i -sS --max-time 25 -X PATCH -H "X-Folio-Proxy-Key: $key" -H "Content-Type: application/json" --data-binary '@-' "$proxy/posts/1"
+
+Вернись в Folio, открой «Активность», покажи журнал, тела запросов и ответов, коды и статистику.
+JSONPlaceholder имитирует создание и изменение публикаций, не сохраняет изменения постоянно.
+
+В журнале покажи источник записи, HTTP-код, время, проверку OpenAPI, тела запросов и ответов, затем статистику. Если нет записей, проверь ответы прокси и правильность ключа. Не удаляй $proxy и $key: они нужны далее.
+
+Далее открой 03_Прямая_отправка.txt.

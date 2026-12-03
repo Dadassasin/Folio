@@ -1,0 +1,16 @@
+﻿РЕЗЕРВНЫЕ СЦЕНАРИИ (НЕ НУЖНЫ ДЛЯ ОСНОВНОЙ РУЧНОЙ ПРОВЕРКИ)
+
+Открой PowerShell в этой папке после распаковки архива.
+
+Запросы через прокси JSONPlaceholder:
+powershell -NoProfile -ExecutionPolicy Bypass -File .\send-requests.ps1
+
+Введи адрес прокси. Когда появится приглашение скопировать ключ, скопируй его из Folio и нажми Enter, не вставляя ключ.
+
+После обновления спецификации можно выполнить:
+powershell -NoProfile -ExecutionPolicy Bypass -File .\send-requests.ps1 -Version2
+
+Для создания файла настоящих журналов (если установлен Python):
+py -3 .\collect-logs.py
+
+Скрипт сохранит logs-real.json рядом с собой. Импортируй его в Folio. Необязательные сценарии не были запущены в Windows при подготовке этого архива.

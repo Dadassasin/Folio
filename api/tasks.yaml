@@ -1,0 +1,82 @@
+# Спецификация демонстрационного API задач.
+openapi: 3.0.3
+info:
+  title: Tasks API
+  version: 1.0.0
+  description: Пример подключения внешнего API задач. Исполняемый сервер из спецификации не создаётся.
+paths:
+  /tasks:
+    get:
+      summary: Получить задачи
+      responses:
+        '200':
+          description: Список задач
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/Task'}}
+    post:
+      summary: Создать задачу
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/TaskInput'}
+      responses:
+        '201':
+          description: Задача создана
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Task'}
+  /tasks/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: {type: string}
+    get:
+      summary: Получить задачу
+      responses:
+        '200':
+          description: Найденная задача
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Task'}
+        '404':
+          description: Задача не найдена
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+    patch:
+      summary: Изменить задачу
+      requestBody:
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/TaskInput'}
+      responses:
+        '200':
+          description: Задача обновлена
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Task'}
+    delete:
+      summary: Удалить задачу
+      responses:
+        '204': {description: Задача удалена}
+components:
+  schemas:
+    TaskInput:
+      type: object
+      required: [title]
+      properties:
+        title: {type: string, maxLength: 200}
+        completed: {type: boolean}
+    Task:
+      allOf:
+        - {$ref: '#/components/schemas/TaskInput'}
+        - type: object
+          properties:
+            id: {type: string}
+    Error:
+      type: object
+      properties:
+        error: {type: string}

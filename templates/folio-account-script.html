@@ -1,0 +1,18 @@
+{# Управляет меню аккаунта. #}const accountToggle=$('accountToggle'),accountPanel=$('accountPanel');
+function closeAccount(focus=false){if(!accountPanel)return;accountPanel.hidden=true;accountToggle.setAttribute('aria-expanded','false');if(focus)accountToggle.focus();}
+function renderAccount(session){
+ const active=!!session?.csrf,menu=$('accountMenu');if(!menu)return;
+ accountToggle.disabled=!active;menu.hidden=!active;$('guestLogin').hidden=active||!helpPage;siteHeader.querySelector('.nav-home').hidden=!active&&!!helpPage;
+ if(!active){closeAccount();for(const id of ['accountAvatar','accountLargeAvatar','accountShortName','accountFullName','accountLogin'])$(id).textContent='';$('accountProviderMark').hidden=true;$('logout').disabled=true;return;}
+ const yandex=typeof session.owner_id==='string'&&session.owner_id.startsWith('yandex-'),profile=session.profile||{};
+ const full=yandex?(profile.name||profile.login||'Яндекс ID'):'Локальный аккаунт',short=yandex?(profile.name?.split(/\s+/)[0]||profile.login||'Яндекс ID'):'Локальный вход';
+ const letter=Array.from(full)[0]?.toLocaleUpperCase('ru')||'Я';
+ for(const id of ['accountAvatar','accountLargeAvatar'])$(id).textContent=yandex?letter:'Л';
+ $('accountShortName').textContent=short;$('accountFullName').textContent=full;$('accountLogin').textContent=yandex?(profile.login||'Яндекс ID'):'Вход по ключу доступа';$('accountProviderMark').hidden=!yandex;
+ $('accountRelogin').hidden=!yandex||!!(profile.name||profile.login);$('logout').disabled=false;
+ accountToggle.setAttribute('aria-label','Аккаунт: '+full);accountToggle.title=full;
+}
+accountToggle?.addEventListener('click',()=>{if(!accountPanel.hidden){closeAccount();return;}accountPanel.hidden=false;accountToggle.setAttribute('aria-expanded','true');});
+document.addEventListener('pointerdown',e=>{if(!accountPanel?.hidden&&!$('accountMenu').contains(e.target))closeAccount();});
+document.addEventListener('focusin',e=>{if(!accountPanel?.hidden&&!$('accountMenu').contains(e.target))closeAccount();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!accountPanel?.hidden){e.preventDefault();closeAccount(true);}});

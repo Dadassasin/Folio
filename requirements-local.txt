@@ -1,0 +1,11 @@
+# Зависимости локального режима и тестирования.
+PyYAML>=6,<7
+Jinja2>=3.1,<4
+python-dotenv>=1,<2
+pytest>=8,<10
+
+openapi-spec-validator==0.9.0
+jsonschema[format]>=4.23,<5
+
+# Требуется для реальной генерации YandexGPT (OpenAI-совместимый API).
+openai>=1.0,<3

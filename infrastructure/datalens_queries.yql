@@ -1,0 +1,15 @@
+-- Запросы к данным YDB для аналитики DataLens.
+-- Датасет: все сохранённые метаданные запросов. Используйте селекторы api_id и даты в DataLens.
+SELECT api_id, id AS request_id, created_at, method, route,
+       status_code, duration_ms
+FROM autodoc_logs;
+
+-- Датасет: снимок последней успешной генерации, не более 3000 записей журнала на API.
+SELECT api_id, id AS endpoint_key, method, route, calls, errors,
+       avg_duration_ms, has_example
+FROM autodoc_stats;
+
+-- Параметризованная выборка по проекту (YDB Query Editor/SDK, не буквальное значение).
+DECLARE $api_id AS Utf8;
+SELECT id AS request_id, created_at, method, route, status_code, duration_ms
+FROM autodoc_logs WHERE api_id=$api_id ORDER BY created_at DESC LIMIT 3000;

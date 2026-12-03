@@ -1,0 +1,158 @@
+{# CSS для представления документации. #}/* Общий интерфейс чтения для экспортированного и встроенного документа. */
+.folio-doc{--doc-border:var(--line);--doc-text:var(--ink);color:var(--ink);font-family:var(--font-ui)}
+body.folio-doc{background:var(--canvas)}
+.folio-doc .app,.folio-doc.embedded-layout{display:grid;grid-template-columns:minmax(0,224px) minmax(0,1fr);gap:32px;align-items:start;width:100%;max-width:var(--shell);margin:auto;min-width:0}
+.folio-doc .app{padding:32px 32px 64px}.folio-doc.embedded-layout{padding:0;min-height:0}
+.folio-doc .nav{position:sticky;top:calc(var(--header-height,64px) + 20px);max-height:calc(100dvh - var(--header-height,64px) - 36px);height:auto;background:transparent;padding:0 12px 12px 0;border:0;overflow:auto;min-width:0;visibility:visible}
+.folio-doc .nav-title{font-size:15px;font-weight:650;margin:0 0 14px;color:var(--ink)}
+.folio-doc .nav .filter{margin:0 0 16px}.folio-doc .nav .filter input{max-width:none;width:100%;min-height:40px;background:var(--surface);border:1px solid var(--line-strong);font-size:13px;padding:9px 12px}
+.folio-doc .nav-group-label{margin:20px 0 6px;font-size:12px;color:var(--muted);font-weight:600}.folio-doc .nav-link,.folio-doc .nav-endpoint{margin:2px 0;padding:8px;min-height:36px;border-radius:6px;font-weight:400;color:var(--ink);transition:background var(--duration)}
+.folio-doc .nav-endpoint{gap:8px;display:grid;grid-template-columns:46px minmax(0,1fr)}.folio-doc .nav-endpoint .mini-method{font:600 10px/1.5 var(--font-code);color:var(--muted)!important;min-width:0}.folio-doc .nav-endpoint .mini-route{font:12px/1.5 var(--font-code);overflow-wrap:anywhere}
+.folio-doc .nav-link:hover,.folio-doc .nav-endpoint:hover{background:var(--surface)}.folio-doc .nav-link.active,.folio-doc .nav-endpoint.active,.folio-doc .nav a[aria-current]{background:var(--accent-soft);color:var(--ink);font-weight:600}
+.folio-doc .method-group{margin:0 0 8px}.folio-doc .method-group>summary{font-size:13px;font-weight:600;padding:7px 8px;min-height:36px;color:var(--muted)}.folio-doc .method-group>summary:hover{background:var(--surface)}
+.folio-doc .workspace,.folio-doc .workspace-grid{display:block;padding:0;margin:0;min-width:0;width:100%}
+.folio-doc .article,.folio-doc .app .article{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:32px!important;margin:0;max-width:none;overflow:visible}
+.folio-doc .article>h1{font-size:36px;line-height:1.15;letter-spacing:-.8px;margin:0 0 12px}.folio-doc .article .lede{font-size:15px;line-height:1.65;margin:0 0 16px;color:var(--muted);max-width:72ch}
+.folio-doc .document-meta{display:flex;gap:8px 20px;font-size:12px;margin:0 0 18px;color:var(--muted)}
+.folio-doc .doc-info{display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap;margin:14px 0 20px;font-size:13px;color:var(--muted)}.folio-doc .doc-info code{font-family:var(--font-code);font-size:12px;color:var(--ink);overflow-wrap:anywhere}
+.folio-doc .context-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px}.folio-doc .doc-info .context-link{font-size:13px}
+.folio-doc .doc-warning{margin:16px 0;padding:12px 14px;background:var(--warning-soft);border:1px solid #e9d8ae;border-radius:6px;color:#614b22}.folio-doc .doc-warning>summary{color:inherit;font-weight:600;padding:0;min-height:26px}.folio-doc .doc-warning ul{padding-left:20px;margin:8px 0 0;font-size:13px}
+.folio-doc .article .section-head{margin:28px 0 12px!important;display:flex;align-items:center;gap:8px;justify-content:space-between}.folio-doc .article .section-head h2{font-size:22px;font-weight:650;letter-spacing:-.4px}.folio-doc .section-count{font:12px var(--font-ui);color:var(--muted)}
+.folio-doc .article .endpoint-list{border:0!important;border-radius:0;display:grid;gap:6px;overflow:visible}.folio-doc .article .endpoint,.folio-doc .article .endpoint:last-child{border:1px solid var(--line)!important;border-radius:7px!important;margin:0!important;overflow:clip;background:var(--surface);scroll-margin-top:8px}
+.folio-doc .article .endpoint>summary{display:grid;grid-template-columns:60px minmax(0,.9fr) minmax(0,1fr) 18px;gap:12px;padding:13px 14px!important;min-height:55px;border:0;border-radius:6px;background:var(--surface);align-items:center;transition:background var(--duration)}
+.folio-doc .article .endpoint>summary:hover{background:var(--canvas)}.folio-doc .article .endpoint[open]>summary{background:var(--accent-soft);border-radius:6px 6px 0 0;border-bottom:1px solid var(--line)}
+.folio-doc .article .endpoint>summary .http-method{font:600 11px/1.5 var(--font-code);color:var(--ink)!important;background:var(--canvas);border:1px solid var(--line);border-radius:4px;min-width:0;width:56px;padding:3px 5px;justify-content:center}.folio-doc .article .endpoint[open]>summary .http-method{background:var(--surface)}
+.folio-doc .article .route{font:600 13px/1.5 var(--font-code);overflow-wrap:anywhere}.folio-doc .article .endpoint-summary{font-size:13px;color:var(--muted);white-space:normal;overflow-wrap:anywhere;grid-column:auto;grid-row:auto}.folio-doc .article .endpoint>summary .chevron{grid-column:auto;grid-row:auto;width:16px;height:16px}.folio-doc .article .endpoint>summary::after{display:none}
+.folio-doc .article .ep-body{padding:22px 18px 24px!important;background:var(--surface)}.folio-doc .article .ep-columns{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px;align-items:start}.folio-doc .article .ep-contract,.folio-doc .article .ep-examples{min-width:0}.folio-doc .article .ep-description{font-size:15px;line-height:1.65;color:var(--ink);margin:0 0 10px}.folio-doc .article .source{font-size:12px;color:var(--muted);margin:0 0 16px}
+.folio-doc .article .subhead{font-size:14px;font-weight:650;margin:20px 0 8px}.folio-doc .article .ep-contract .subhead:first-child,.folio-doc .article .ep-examples .subhead:first-child{margin-top:0}.folio-doc .article .subtle{font-size:13px;line-height:1.6;margin:6px 0;color:var(--muted)}
+.folio-doc .article .ep-body details:not(.endpoint)>summary{min-height:36px;padding:8px 10px;font-size:13px;color:var(--ink);background:var(--canvas);border:1px solid var(--line);border-radius:6px;margin:6px 0;cursor:pointer}.folio-doc .article .ep-body details:not(.endpoint)>summary:hover{background:var(--accent-soft)}
+.folio-doc .article .table-scroll{border:1px solid var(--line);border-radius:6px;overflow:auto;max-width:100%}.folio-doc .article .table{min-width:0;table-layout:auto;font-size:12px}.folio-doc .article .table td,.folio-doc .article .table th{font-size:12px;padding:9px 10px;overflow-wrap:anywhere;vertical-align:top}.folio-doc .article .table th{background:var(--canvas);color:var(--muted)}.folio-doc .article .table code{font:12px var(--font-code);background:transparent;padding:0;color:var(--ink)}.folio-doc .article .http-status.ok{background:none;color:var(--success)}
+.folio-doc .article .code-toolbar{background:var(--code);color:var(--code-ink);border:0;border-bottom:1px solid #454b45;padding:6px 12px;min-height:38px;margin:10px 0 0;font-size:12px}.folio-doc .article .code-toolbar .copy{font-size:12px;font-weight:500;color:var(--code-ink);background:transparent;min-height:28px;padding:4px 8px;border:1px solid transparent}.folio-doc .article .code-toolbar .copy:hover{background:#414745;border-color:#677168}.folio-doc .article .code-toolbar .copy:focus-visible{outline-color:#b9cbbb!important}.folio-doc .article .codebox,.folio-doc .article .codebox pre,.folio-doc .article .codebox code{background:var(--code);color:var(--code-ink);font-family:var(--font-code);font-size:12px;line-height:1.65}.folio-doc .article .codebox pre{padding:14px;white-space:pre;overflow:auto;max-height:320px;scrollbar-color:#859486 #282b29}.folio-doc .article .codebox .json-key{color:#e0e4e0}.folio-doc .article .codebox .json-str{color:#b8d2ac}.folio-doc .article .codebox .json-num{color:#e7c191}.folio-doc .article .codebox .json-bool{color:#b6cce5}
+.folio-doc .article .endpoint-metrics{margin:20px 0 0;padding:14px 0 0;border-top:1px solid var(--line);border-bottom:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;color:var(--muted)}.folio-doc .article .endpoint-metrics strong{font-size:14px;color:var(--ink)}.folio-doc .article .example-caption{font-size:12px;color:var(--muted);margin:10px 0 0}.folio-doc .article .example-layout.has-request{grid-template-columns:1fr}.folio-doc .article .schemas{margin:32px 0 0}.folio-doc .article .schema-entry{padding:14px 0}.folio-doc .article .schema-entry h3{overflow-wrap:anywhere}.folio-doc .article .page-footer{margin-top:28px}.folio-doc .inspector{margin-top:32px;padding:24px 0 0;border:0;border-top:1px solid var(--line);background:transparent}.folio-doc .inspector-note{font-size:13px}
+.folio-doc .doc-empty{padding:20px 14px;border:1px dashed var(--line-strong);border-radius:6px;color:var(--muted);font-size:13px;margin:8px 0}.folio-doc .doc-jump{scroll-margin-top:8px}.folio-doc .doc-menu-button{display:none}.folio-doc .doc-index-status{font-size:12px;color:var(--muted);margin:0 0 12px}.folio-doc .doc-copy-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.folio-doc.embedded-layout .article>h1,.folio-doc.embedded-layout .document-meta,.folio-doc.embedded-layout .article>.page-footer{display:none}.folio-doc.embedded-layout .article>p.lede{margin-top:0}.folio-doc.embedded-layout .nav{top:calc(var(--header-height,64px) + 16px)}
+@media(max-width:1150px){.folio-doc .app,.folio-doc.embedded-layout{grid-template-columns:190px minmax(0,1fr);gap:22px}.folio-doc .article,.folio-doc .app .article{padding:24px!important}.folio-doc .article .ep-columns{grid-template-columns:1fr}.folio-doc .article .endpoint>summary{grid-template-columns:56px minmax(0,1fr) 16px;gap:6px 10px}.folio-doc .article .endpoint-summary{grid-column:2;grid-row:2}.folio-doc .article .endpoint>summary .chevron{grid-column:3;grid-row:1/span 2}}
+@media(max-width:740px){.folio-doc .app,.folio-doc.embedded-layout{display:block;padding:0;max-width:none}.folio-doc .app{padding:16px}.folio-doc .article,.folio-doc .app .article{padding:18px!important;border-radius:8px}.folio-doc .article>h1{font-size:28px}.folio-doc .nav{position:static;max-height:340px;padding:12px;margin:0 0 12px;background:var(--surface);border:1px solid var(--line);border-radius:8px;height:auto;visibility:visible}.folio-doc .nav:not(.is-open){display:none}.folio-doc .doc-menu-button{display:flex;align-items:center;justify-content:space-between;width:100%;margin:0 0 10px;background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);padding:9px 12px;min-height:40px}.folio-doc .article .endpoint>summary{padding:11px 8px!important;gap:6px 8px}.folio-doc .article .ep-body{padding:16px 10px!important}.folio-doc .article .endpoint-metrics{grid-template-columns:1fr 1fr}.folio-doc .article .table{min-width:260px}.folio-doc .article .code-toolbar .copy{min-height:36px}.folio-doc .article .section-head h2{font-size:19px}.folio-doc .site-header .menu-button{display:none}.folio-doc .site-header .site-links{width:auto!important}.folio-doc .inspector{display:block}.folio-doc .inspector-rates,.folio-doc .inspector-subhead{margin-top:16px}}
+@media(prefers-reduced-motion:reduce){.folio-doc *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.folio-doc .doc-info:empty{display:none}.folio-doc .meta-line>span:first-child{display:none}.folio-doc .article .section-head{margin-bottom:12px!important}.folio-doc .article .doc-empty button{margin-left:8px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}
+
+/* Таблицы контракта прокручиваются внутри документа, а не сжимают столбцы. */
+@media(max-width:740px){
+ .folio-doc .article,.folio-doc .app .article{padding:12px!important}
+ .folio-doc .article .ep-body{padding:14px 10px!important}
+ .folio-doc .article .table-scroll{overscroll-behavior-inline:contain;scrollbar-width:auto}
+ .folio-doc .article .table{min-width:340px;table-layout:auto}
+ .folio-doc .article .table:has(th:nth-child(5)){min-width:530px}
+ .folio-doc .article .table th{word-break:normal;overflow-wrap:normal;white-space:nowrap}
+ .folio-doc .article .table td{word-break:normal;overflow-wrap:break-word}
+ .folio-doc .article .table td:first-child{min-width:86px}
+ .folio-doc .article .table td code{white-space:normal;overflow-wrap:anywhere}
+ .folio-doc .article .codebox pre{overscroll-behavior-inline:contain;scrollbar-width:auto}
+ .folio-doc .doc-menu-button,.folio-doc .nav a,.folio-doc .method-group>summary,.folio-doc .article .ep-body details:not(.endpoint)>summary,.folio-doc .article .doc-warning>summary,.folio-doc .article .code-toolbar .copy{min-height:44px}
+ .folio-doc .nav a{display:flex;align-items:center}
+ .folio-doc #filterEndpoints{font-size:16px;min-height:44px}
+ .folio-doc .nav{max-height:min(340px,65dvh)}
+ .folio-doc .article .code-toolbar{flex-wrap:wrap;gap:4px}
+}
+@media(max-height:460px) and (orientation:landscape){.folio-doc .nav{position:static;max-height:60dvh;overflow:auto}}
+
+@media(max-width:740px){.folio-doc{overflow-anchor:none}.folio-doc .article .table-scroll:focus-visible{outline-offset:-2px}.folio-doc .article .table-scroll:has(th:nth-child(5)){scrollbar-color:var(--sage) var(--canvas)}}
+
+@media(max-width:740px){.folio-doc .nav.jump-close{transition:none!important}}
+
+/* Итоговая проверка чтения: фокус сохраняется внутри обрезаемых карточек методов. */
+.folio-doc .article .endpoint>summary:focus-visible{outline:2px solid var(--focus)!important;outline-offset:-3px!important}
+.folio-doc .nav a:focus-visible,.folio-doc .nav summary:focus-visible{outline:2px solid var(--focus)!important;outline-offset:-2px!important}
+.folio-doc .article .code-toolbar .copy:focus-visible{outline:2px solid var(--code-ink)!important;outline-offset:2px!important}
+.folio-doc .article .table-scroll:focus-visible{outline:2px solid var(--focus)!important;outline-offset:2px!important}
+@media(max-width:740px){.folio-doc .article .table-scroll:focus-visible{outline-offset:-2px!important}}
+
+/* Общий читаемый интерфейс контракта. */
+.folio-doc .article .doc-contract-info{margin:16px 0;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);overflow:visible;padding:0}
+.folio-doc .article .doc-contract-info>summary,.folio-doc .article .doc-warning>summary{padding:12px 16px!important;min-height:44px;box-sizing:border-box}
+.folio-doc .article .doc-contract-info>.accordion-content,.folio-doc .article .doc-warning>.accordion-content{padding:0 16px 16px!important;min-width:0}
+.folio-doc .article .doc-warning{padding:0!important}
+.folio-doc .article .contract-facts{display:grid;gap:12px;margin:10px 0 16px;min-width:0}
+.folio-doc .article .contract-facts>div{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,2fr);gap:12px;align-items:start}
+.folio-doc .article .contract-facts dt{color:var(--muted);font-size:13px}.folio-doc .article .contract-facts dd{margin:0;overflow-wrap:anywhere;font-size:13px}
+.folio-doc .article .doc-server{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.folio-doc .article .doc-server:last-child{border-bottom:0}.folio-doc .article .doc-server>code{font-size:13px;color:var(--ink)}.folio-doc .article .doc-server p,.folio-doc .article .doc-url{margin:6px 0;overflow-wrap:anywhere}
+.folio-doc .article .doc-values{padding-left:20px;margin:6px 0;font-size:13px;overflow-wrap:anywhere}
+.folio-doc .article .method-extra{margin:12px 0}.folio-doc .article .ep-examples>.subhead:first-child{margin-top:0}
+.folio-doc .article .endpoint>summary{padding-inline:16px!important}.folio-doc .article .ep-body{padding:18px 16px 20px!important}
+.folio-doc .article .contract-description{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:740px){.folio-doc .article .contract-facts>div{grid-template-columns:1fr;gap:4px}.folio-doc .article .endpoint>summary{padding-inline:12px!important}.folio-doc .article .ep-body{padding:14px 12px!important}}
+
+/* Одна рамка для каждого раскрываемого блока, включая встроенный интерфейс чтения. */
+.folio-doc .article .ep-body details:not(.endpoint)>summary{border:0!important;margin:0!important;border-radius:7px!important;padding:10px 12px!important}
+.folio-doc .article .ep-body details[open]:not(.endpoint)>summary{border-bottom:1px solid var(--line)!important;border-radius:7px 7px 0 0!important}
+.folio-doc .article .doc-contract-info>summary{border:0!important;margin:0!important;border-radius:7px}
+.folio-doc .article .doc-contract-info[open]>summary{border-bottom:1px solid var(--line)!important;border-radius:7px 7px 0 0}
+.folio-doc .article .doc-contract-info>.accordion-content{padding:14px 16px 16px!important}
+
+.folio-doc .article .doc-warning{background:#fcf8ee;border-color:#ebdfc1;color:#654b26;}
+.folio-doc .doc-warning-items{display:grid;gap:8px;}
+.folio-doc .doc-warning-item{display:flex;gap:10px;align-items:flex-start;min-width:0;overflow-wrap:anywhere;}
+.folio-doc .doc-warning-item strong{display:block;font-size:13px;}
+.folio-doc .doc-warning-item p{margin:0;line-height:1.5;font-size:13px;}
+.folio-doc .doc-warning-item strong+p{margin-top:3px;}
+.folio-doc .doc-warning-icon{display:grid;place-items:center;width:18px;height:18px;flex:0 0 18px;border:1px solid #b89555;border-radius:50%;font-size:12px;font-weight:600;line-height:1;}
+.folio-doc .doc-info{display:block;margin:18px 0 22px}.folio-doc .doc-address{display:grid;gap:6px}.folio-doc .doc-address-value{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px;min-width:0}.folio-doc .doc-address-value code{overflow-wrap:anywhere;min-width:0}.folio-doc .doc-address-copy{flex:none;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--canvas);color:var(--ink);min-height:32px;font-size:12px}.folio-doc .article details:not(.endpoint)>summary{padding:10px 14px;gap:12px;box-sizing:border-box}.folio-doc .article .doc-info:empty{display:none}
+/* Наведение охватывает весь заголовок; содержимое начинается после отдельного отступа. */
+.folio-doc .article .doc-warning>summary{margin:0!important;padding:12px 16px!important;border-radius:5px;min-height:48px}
+.folio-doc .article .doc-warning[open]>summary{border-radius:5px 5px 0 0}
+.folio-doc .article .doc-warning>.accordion-content{padding:16px!important}
+.folio-doc .article .doc-warning-item strong{font-weight:500}
+
+/* Мобильная версия: сохраняем полный копируемый URL без переноса по одному символу. */
+@media(max-width:740px){
+ .folio-doc .doc-address-value{gap:8px;align-items:center;padding:8px;}
+ .folio-doc .doc-address-value code{flex:1 1 0;min-width:0;max-width:100%;white-space:nowrap;overflow-x:auto;overflow-wrap:normal;scrollbar-width:thin;}
+ .folio-doc .doc-address-copy{min-height:44px;flex:none;}
+}
+/* Одна читаемая колонка содержимого и независимые смысловые панели методов. */
+.folio-doc .article .ep-tabs{display:flex;flex-wrap:wrap;gap:4px 18px;border-bottom:1px solid var(--line);margin:8px 0 16px;padding:0;align-items:end}
+.folio-doc .article .ep-tabs button{font:inherit;font-size:14px;color:var(--muted);background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;padding:9px 3px;min-height:40px}
+.folio-doc .article .ep-tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.folio-doc .article .ep-tabs button:hover{color:var(--ink)}
+.folio-doc .article .ep-panel{min-width:0;max-width:100%;padding:0 0 4px}
+.folio-doc .article .ep-panel[hidden]{display:none!important}
+.folio-doc .article .ep-panel>.subhead:first-child{margin-top:0}
+.folio-doc .article .ep-panel .table{table-layout:auto!important;width:100%;min-width:360px}
+.folio-doc .article .ep-panel :is(th,td){overflow-wrap:normal;word-break:normal}
+.folio-doc .article .ep-panel td code{white-space:nowrap;word-break:normal;overflow-wrap:normal}
+.folio-doc .article .ep-panel :is(th,td):not(:first-child){min-width:70px}
+.folio-doc .article .ep-panel :is(th,td):first-child{min-width:55px}
+.folio-doc .article .ep-panel .codebox pre{max-height:220px;white-space:pre;overflow:auto;overflow-wrap:normal}
+.folio-doc .article .ep-panel .example-layout.has-request{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.folio-doc .article .doc-observations{display:grid;gap:0}
+.folio-doc .article .doc-observation{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.folio-doc .article .doc-observation:last-child{border-bottom:0}
+.folio-doc .article ul{list-style:none;padding-inline-start:0}
+.folio-doc .article ul li+li{margin-top:6px}
+.folio-doc .article .ep-columns{grid-template-columns:minmax(0,1fr)!important;gap:20px!important}
+.folio-doc .article .ep-body{overflow:visible}
+@media print{.folio-doc .article .ep-tabs{display:none!important}.folio-doc .article .ep-panel[hidden]{display:block!important}.folio-doc .article .ep-panel{margin-bottom:20px}}
+@media(max-width:740px){.folio-doc .article .ep-tabs{gap:4px 12px}.folio-doc .article .ep-tabs button{font-size:13px}.folio-doc .article .ep-panel .table{min-width:320px}}
+
+.folio-doc .folio-code-block:has(.doc-code-expand) pre{max-height:220px}.folio-doc .folio-code-block.code-expanded pre{max-height:none}.doc-code-expand{display:block;width:100%;padding:8px 12px;border:0;border-top:1px solid #ffffff20;background:#272b29;color:#e6ebe7;font-size:12px;cursor:pointer;text-align:center}.doc-code-expand:hover{background:#36413a}
+
+/* Единые границы, читаемые действия с кодом и одинаковый ритм вкладок. */
+.folio-doc .article .ep-panel>.endpoint-metrics:first-child{margin:0;padding:0 0 12px;max-width:none;width:100%;border-top:0;border-bottom:1px solid var(--line)}
+.folio-doc .article .ep-description+.ep-tabs{margin-top:8px}
+.folio-doc .article .ep-tabs button:not(:disabled):hover{background:transparent;color:var(--ink)}
+.folio-doc .article .ep-tabs button:focus-visible{outline-offset:-2px!important}
+.folio-doc .folio-code-block button.doc-code-expand:not(:disabled){display:flex;align-items:center;justify-content:center;min-height:36px;margin:0;width:100%;border:0;border-top:1px solid #ffffff20;border-radius:0;background:#272b29;color:#e6ebe7;font-weight:500;line-height:1.4}
+.folio-doc .folio-code-block button.doc-code-expand:not(:disabled):hover{background:#36413a;color:#fff}
+.folio-doc .folio-code-block button.doc-code-expand:focus-visible{outline:2px solid #d6e2d6!important;outline-offset:-3px!important}
+.folio-doc .article .doc-observation-group{display:grid;gap:0;margin-top:12px;min-width:0}
+.folio-doc .article .doc-observation-heading{font-size:13px;font-weight:600;margin:0 0 6px;color:var(--ink)}
+.folio-doc .article .doc-observation-row{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr) auto;align-items:baseline;gap:8px 12px;padding:8px 0;min-width:0;font-size:13px}
+.folio-doc .article .doc-observation-row+.doc-observation-row{border-top:1px solid var(--line)}
+.folio-doc .article .doc-observation-row code{overflow-wrap:anywhere;white-space:normal;color:var(--ink)}
+.folio-doc .article .doc-observation-count{color:var(--muted);white-space:nowrap;font-size:12px}
+@media(max-width:740px){.folio-doc .article .doc-observation-row{grid-template-columns:minmax(0,1fr) auto}.folio-doc .article .doc-observation-row>span:nth-child(2){grid-column:1 / -1;grid-row:2}.folio-doc .article .doc-observation-count{grid-column:2;grid-row:1}}
+@media print{.folio-doc .folio-code-block button.doc-code-expand{display:none!important}}
+
+.folio-doc .article .doc-observation-notes{margin:12px 0 0}
+.folio-doc .article .doc-observation-notes .accordion-content{padding:10px 12px}

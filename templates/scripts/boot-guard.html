@@ -1,0 +1,6 @@
+{# Обрабатывает ошибки первоначальной загрузки интерфейса. #}<style>#bootFailure{position:relative;max-width:680px;margin:32px auto;padding:24px 20px;text-align:center}#bootFailure[hidden]{display:none}#bootFailure a{display:inline-block;margin:8px}body[data-boot-failed] #main{display:none}</style>
+<section id="bootFailure" hidden role="alert"><h1>Не удалось загрузить интерфейс</h1><p>Обновите страницу. Если проблема повторяется, откройте справку.</p><button type="button" id="bootReload">Обновить страницу</button> <a href="/help">Справка</a></section>
+<noscript><p role="alert">Для работы интерфейса Folio необходимо включить JavaScript. <a href="/help">Справка</a></p></noscript>
+<script>
+(()=>{let ready=false;const fail=()=>{if(!ready)document.body.dataset.bootFailed='true';const notice=document.getElementById('bootFailure');notice.hidden=false;if(ready){notice.querySelector('h1').textContent='Ошибка интерфейса';notice.querySelector('p').textContent='Скопируйте незавершённый ввод перед обновлением страницы.';}};document.getElementById('bootReload').addEventListener('click',()=>location.reload());window.addEventListener('error',fail);window.addEventListener('unhandledrejection',fail);window.addEventListener('folio:boot-ready',()=>{ready=true;},{once:true});setTimeout(()=>{if(!ready)fail();},15000);})();
+</script>

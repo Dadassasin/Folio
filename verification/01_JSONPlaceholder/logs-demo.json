@@ -1,0 +1,93 @@
+[
+  {
+    "request_id": "folio-demo-synthetic-01",
+    "timestamp": "2026-12-03T04:33:40+00:00",
+    "method": "GET",
+    "path": "/posts/1",
+    "status_code": 200,
+    "duration_ms": 125,
+    "request_body": null,
+    "response_body": {
+      "id": 1,
+      "userId": 1,
+      "title": "Демонстрационная публикация",
+      "body": "Учебный пример"
+    }
+  },
+  {
+    "request_id": "folio-demo-synthetic-02",
+    "timestamp": "2026-12-03T04:34:40+00:00",
+    "method": "GET",
+    "path": "/posts/2",
+    "status_code": 200,
+    "duration_ms": 109,
+    "request_body": null,
+    "response_body": {
+      "id": 2,
+      "userId": 1,
+      "title": "Вторая публикация",
+      "body": "Учебный пример"
+    }
+  },
+  {
+    "request_id": "folio-demo-synthetic-03",
+    "timestamp": "2026-12-03T04:35:40+00:00",
+    "method": "GET",
+    "path": "/posts/101",
+    "status_code": 404,
+    "duration_ms": 132,
+    "request_body": null,
+    "response_body": {}
+  },
+  {
+    "request_id": "folio-demo-synthetic-04",
+    "timestamp": "2026-12-03T04:36:40+00:00",
+    "method": "POST",
+    "path": "/posts",
+    "status_code": 201,
+    "duration_ms": 205,
+    "request_body": {
+      "userId": 1,
+      "title": "Тест Folio",
+      "body": "Пример создания"
+    },
+    "response_body": {
+      "id": 101,
+      "userId": 1,
+      "title": "Тест Folio",
+      "body": "Пример создания"
+    }
+  },
+  {
+    "request_id": "folio-demo-synthetic-05",
+    "timestamp": "2026-12-03T04:37:40+00:00",
+    "method": "PATCH",
+    "path": "/posts/1",
+    "status_code": 200,
+    "duration_ms": 171,
+    "request_body": {
+      "title": "Измененный заголовок"
+    },
+    "response_body": {
+      "id": 1,
+      "userId": 1,
+      "title": "Измененный заголовок",
+      "body": "Учебный пример"
+    }
+  },
+  {
+    "request_id": "folio-demo-synthetic-06",
+    "timestamp": "2026-12-03T04:38:40+00:00",
+    "method": "GET",
+    "path": "/posts/3",
+    "status_code": 200,
+    "duration_ms": 114,
+    "request_body": null,
+    "response_body": {
+      "id": 3,
+      "userId": 1,
+      "title": "Третья публикация",
+      "body": "Учебный пример"
+    }
+  }
+]

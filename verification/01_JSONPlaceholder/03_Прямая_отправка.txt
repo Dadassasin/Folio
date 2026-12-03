@@ -1,0 +1,65 @@
+﻿ЭТАП 3. ПРЯМАЯ ОТПРАВКА ЖУРНАЛА
+
+Продолжай в том же PowerShell. В Folio открой «Сбор запросов» → «Прямая отправка». Скопируй именно адрес одиночной отправки, оканчивающийся на /api/projects/ID_ПРОЕКТА/logs (не /logs/batch).
+
+$ingestUrl = (Read-Host "Folio log ingestion URL").TrimEnd('/')
+
+Если $key уже содержит действующий ключ JSONPlaceholder с этапа 2, просто выполни:
+
+$ingestKey = $key
+
+$ingestKey.Length
+
+Если ключ не был сохранён, изменился или PowerShell был закрыт, используй следующий вариант вместо $ingestKey = $key:
+
+Сначала скопируй и выполни следующую строку. PowerShell остановится и попросит нажать Enter. Только после этого скопируй полный ключ проекта JSONPlaceholder из Folio, вернись в PowerShell и нажми Enter (НЕ вставляй ключ в консоль). Команда сама прочитает буфер обмена.
+
+Read-Host "Copy JSONPlaceholder key from Folio, then press Enter (do not paste)" | Out-Null; $ingestKey = ([string](Get-Clipboard -Raw)).Trim(); if ($ingestKey -cmatch '^[A-Za-z0-9_-]{43}$') { Write-Host "Key format OK: $($ingestKey.Length) characters" } else { Remove-Variable ingestKey -ErrorAction SilentlyContinue; throw 'Wrong key format. Copy the full 43-character Folio key and retry.' }
+
+Ожидается: Key format OK: 43 characters. Это проверка формата, а не проверка действительности ключа. Если возникла ошибка, повтори эту строку. Ключ не выводится на экран. Не копируй следующую команду, пока не нажал Enter.
+
+3. ВЫПОЛНИТЬ НАСТОЯЩИЙ ЗАПРОС НАПРЯМУЮ К JSONPLACEHOLDER
+
+Введи следующие команды последовательно. Они измеряют время обращения и сохраняют реальный ответ в переменную $r.
+
+$sw = [System.Diagnostics.Stopwatch]::StartNew()
+$r = Invoke-WebRequest -UseBasicParsing -Uri 'https://jsonplaceholder.typicode.com/posts/4' -TimeoutSec 25 -ErrorAction Stop
+$sw.Stop()
+
+Если запрос завершился ошибкой, не продолжай до получения успешного ответа. Переменная $r должна содержать ответ на этот запрос.
+
+Покажи полученные данные:
+
+$r.StatusCode
+$r.Content
+$sw.ElapsedMilliseconds
+
+На этом этапе Folio ещё не участвовал в запросе.
+
+4. СФОРМИРОВАТЬ ЗАПИСЬ ЖУРНАЛА
+
+$record = @{request_id=[guid]::NewGuid().ToString(); timestamp=[DateTimeOffset]::UtcNow.ToString('o'); method='GET'; path='/posts/4'; status_code=[int]$r.StatusCode; duration_ms=[int]$sw.ElapsedMilliseconds; request_body=$null; response_body=($r.Content | ConvertFrom-Json)}
+
+$record | ConvertTo-Json -Depth 20
+
+Покажи преподавателю сформированный JSON: уникальный идентификатор, время UTC, метод, путь, фактический HTTP-код, измеренную задержку и ответ API.
+
+5. ПЕРЕДАТЬ ТОЛЬКО ЖУРНАЛ В FOLIO
+
+$body = [System.Text.Encoding]::UTF8.GetBytes(($record | ConvertTo-Json -Depth 20))
+
+Invoke-RestMethod -Method Post -Uri $ingestUrl -Headers @{'X-Ingest-Key'=$ingestKey} -ContentType 'application/json' -Body $body -TimeoutSec 25
+
+Ожидаемый результат: imported = 1, skipped = 0, invalid = 0.
+
+Открой «Активность» в Folio и покажи новую запись GET /posts/4. Она была передана приложением после выполнения запроса напрямую, а не получена прокси.
+
+6. ПРОВЕРИТЬ ПОВТОРНУЮ ОТПРАВКУ
+
+Повтори ту же команду, не создавая новый request_id:
+
+Invoke-RestMethod -Method Post -Uri $ingestUrl -Headers @{'X-Ingest-Key'=$ingestKey} -ContentType 'application/json' -Body $body -TimeoutSec 25
+
+Ожидаемый результат: imported = 0, skipped = 1, invalid = 0. Повторная отправка записи не должна создавать дубль.
+
+Далее открой 04_Импорт_журналов.txt.

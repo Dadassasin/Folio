@@ -1,0 +1,7 @@
+-- Создаёт таблицы основной платформы Folio в YDB.
+CREATE TABLE IF NOT EXISTS autodoc_auth (api_id Utf8, id Utf8, payload Utf8, PRIMARY KEY (api_id, id));
+CREATE TABLE IF NOT EXISTS autodoc_apis (api_id Utf8, payload Utf8, PRIMARY KEY (api_id));
+CREATE TABLE IF NOT EXISTS autodoc_specs (api_id Utf8, id Utf8, payload Utf8, PRIMARY KEY (api_id, id));
+CREATE TABLE IF NOT EXISTS autodoc_logs (api_id Utf8, id Utf8, created_at Utf8, method Utf8, route Utf8, status_code Int64, duration_ms Double, payload Utf8, PRIMARY KEY (api_id, id));
+CREATE TABLE IF NOT EXISTS autodoc_runs (api_id Utf8, id Utf8, payload Utf8, PRIMARY KEY (api_id, id));
+CREATE TABLE IF NOT EXISTS autodoc_stats (api_id Utf8, id Utf8, method Utf8, route Utf8, calls Int64, errors Int64, avg_duration_ms Double, has_example Int64, payload Utf8, PRIMARY KEY (api_id, id));

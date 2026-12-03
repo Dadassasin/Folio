@@ -1,0 +1,32 @@
+{# Стили автономного HTML-экспорта. #}/* Правила только для экспорта. Проект использует то же содержимое в теневом корне,
+   без этих переопределений компоновки для body. */
+:root {scroll-padding-top:16px}
+body.folio-doc {background:#fff;--header-height:0px;--canvas:#fff;--surface:#fff;--paper:#f6f7f5;--sidebar:#fff}
+body.folio-doc .app {min-height:100vh;max-width:1560px;grid-template-columns: minmax(200px,244px) minmax(0,1fr);gap:36px;padding:36px 40px 60px}
+body.folio-doc .nav {top:24px;max-height:calc(100dvh - 48px);padding:0 20px 24px 0;border-right:1px solid var(--line);border-radius:0}
+body.folio-doc .app .article {padding:0!important;border:0!important;border-radius:0;background:#fff;box-shadow:none}
+body.folio-doc .article .lede {color:var(--ink);max-width:85ch}
+body.folio-doc .article .main-divider {margin:24px 0}
+body.folio-doc .article .endpoint-list {gap:10px}
+body.folio-doc .article .endpoint>summary .http-method {background:#f4f5f3}
+body.folio-doc .article .endpoint>summary:hover {background:#f6f7f5}
+body.folio-doc .article .page-footer {border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+body.folio-doc .article .section,body.folio-doc .article .endpoint {scroll-margin-top:16px}
+@media(max-width:1150px){body.folio-doc .app{grid-template-columns:minmax(170px,210px) minmax(0,1fr);gap:24px;padding:28px 24px 48px}}
+@media(max-width:740px){body.folio-doc .app{display:block;padding:16px}body.folio-doc .nav{position:static;border:1px solid var(--line);border-radius:8px;padding:12px;max-height:60dvh}body.folio-doc .article>h1{font-size:28px}body.folio-doc .app .article{padding:12px 0!important}}
+@media print {
+ :root{font-size:10pt;scroll-padding:0}
+ body.folio-doc .app{display:block;padding:0;max-width:none;min-height:0}
+ body.folio-doc .app .article{padding:0!important;border:0!important}
+ body.folio-doc .nav,body.folio-doc .doc-menu-button,body.folio-doc .skip-link,body.folio-doc .copy,body.folio-doc .folio-code-copy,body.folio-doc .doc-code-expand,body.folio-doc .chevron,body.folio-doc .page-footer a,body.folio-doc #noResults{display:none!important}
+ body.folio-doc .article .endpoint,body.folio-doc .article .codebox,body.folio-doc .article .table-scroll{overflow:visible!important;break-inside:auto}
+ body.folio-doc .article .ep-columns{display:block}
+ body.folio-doc .article .table{min-width:0!important;table-layout:fixed}
+ body.folio-doc .article .codebox pre,body.folio-doc .article .folio-code-block pre{max-height:none!important;overflow:visible!important;white-space:pre-wrap!important;overflow-wrap:anywhere;color:#111!important;background:#fff!important}
+ body.folio-doc .article .codebox code,body.folio-doc .article .folio-code-block code,body.folio-doc .article .codebox code span{color:#111!important;background:#fff!important}
+ body.folio-doc .article h2,body.folio-doc .article h3,body.folio-doc .article summary{break-after:avoid}
+ body.folio-doc .article tr{break-inside:avoid}
+}
+
+
+@media print{body.folio-doc details::details-content{overflow:visible!important;transition:none!important;block-size:auto!important;opacity:1!important}}

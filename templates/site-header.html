@@ -1,0 +1,31 @@
+{# Шаблон верхней панели сайта. #}{% macro site_header(base_url='', api_id='', documentation=false, initially_hidden=false, help_page=false, session_verified=false, initial_profile=none) -%}
+<header class="site-header"{% if initially_hidden %} hidden{% endif %}>
+  <div class="site-identity">
+    {% if documentation %}<button id="navToggle" class="menu-button" aria-controls="sidebar" aria-expanded="false" aria-label="Открыть меню">Меню</button>{% endif %}
+    <a class="brand" href="{{ base_url }}/" aria-label="Folio, главная">{% include 'folio-logo.html' %}</a>
+    
+  </div>
+
+  <nav class="site-links" aria-label="Общая навигация">
+    <a class="button nav-home" href="{{ base_url }}/"{% if help_page and not session_verified %} hidden{% endif %}>Мои API</a>
+    <a class="button nav-help" href="{{ base_url }}/help/start"{% if help_page %} aria-current="page"{% endif %}><span>Справка</span></a>
+    {% if documentation %}
+      {% if api_id %}<a href="{{ base_url }}/projects/{{ api_id }}">К проекту</a>{% endif %}
+    {% else %}
+      <a id="guestLogin" class="button" href="/login"{% if not help_page or session_verified %} hidden{% endif %}>Войти</a>
+      {% set initial_yandex=initial_profile and initial_profile.owner_id.startswith('yandex-') %}{% set initial_name=(initial_profile.profile.name or initial_profile.profile.login or 'Яндекс ID') if initial_yandex else 'Локальный аккаунт' %}
+      <div id="accountMenu" class="account-menu"{% if not initial_profile %} hidden{% endif %}>
+        <button id="accountToggle" type="button" class="account-toggle" aria-expanded="false" aria-controls="accountPanel" aria-label="Аккаунт" disabled>
+          <span id="accountAvatar" class="account-avatar" aria-hidden="true">{% if initial_profile %}{{ initial_name[0]|upper }}{% endif %}</span><span id="accountShortName" class="account-short-name">{% if initial_profile %}{{ initial_name.split()[0] if initial_yandex else "Локальный вход" }}{% endif %}</span>
+          <svg class="account-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div id="accountPanel" class="account-panel" role="region" aria-label="Текущий аккаунт" hidden>
+          <div class="account-info"><span id="accountLargeAvatar" class="account-avatar account-avatar-large" aria-hidden="true"></span><div class="account-labels"><strong id="accountFullName"></strong><div class="account-login-row"><span id="accountProviderMark" class="account-provider-mark" title="Яндекс ID" role="img" aria-label="Яндекс ID" hidden><svg width="16" height="16" viewBox="0 0 16.08 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0.04 8C0.04 3.5816 3.6208 0 8.04 0C12.4576 0 16.04 3.5816 16.04 8C16.04 12.4184 12.4576 16 8.04 16C3.6208 16 0.04 12.4184 0.04 8Z" fill="#FC3F1D"/><path d="M9.064 4.5328H8.3248C6.9696 4.5328 6.2568 5.2192 6.2568 6.2312C6.2568 7.3752 6.7496 7.9112 7.7616 8.5984L8.5976 9.1616L6.1952 12.7512H4.4L6.556 9.54C5.316 8.6512 4.62 7.788 4.62 6.328C4.62 4.4976 5.896 3.248 8.316 3.248H10.7184V12.7424H9.064V4.5328Z" fill="white"/></svg></span><span id="accountLogin"></span></div></div></div>
+          <p id="accountRelogin" class="account-relogin" hidden>Чтобы увидеть имя и логин, войдите снова.</p>
+          <button id="logout" type="button" class="account-logout" disabled><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m12-9h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/></svg>Выйти из аккаунта</button>
+        </div>
+      </div>
+    {% endif %}
+  </nav>
+</header>
+{%- endmacro %}

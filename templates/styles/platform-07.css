@@ -1,0 +1,162 @@
+/* Компоновка диалоговых окон. */
+/* Стили компоновки диалогов: folio-dialog-layout.html. */
+
+/* Трёхчастная оболочка модального окна. Прокручивается только тело. */
+dialog.folio-dialog:is(#contextDialog,#generationDialog,#deleteDialog,#requestDialog) {
+  --modal-gutter:24px;
+  max-height:calc(100vh - 32px);
+  max-height:calc(100dvh - 32px);
+  overflow:clip;
+  overscroll-behavior:none;
+  scroll-padding:0;
+  margin:auto;
+}
+dialog.folio-dialog[open]:is(#contextDialog,#generationDialog,#deleteDialog,#requestDialog) {
+  display:flex; flex-direction:column;
+}
+/* Вложенные формы сохраняются: нативная отправка, проверка ограничений и фокус работают. */
+#contextDialog #contextContent,
+#contextDialog #contextContent>[data-panel],
+#contextDialog :is(#updateSpec,#importForm,#settingsForm),
+#generationDialog #generationPanel,
+#deleteDialog #deleteForm {
+  display:flex; flex-direction:column; flex:1 1 auto;
+  min-height:0; min-width:0; overflow:hidden;
+  margin:0; padding:0;
+}
+#contextDialog>[id=contextMessage]:empty {display:none;}
+.folio-dialog .folio-dialog-head:is(div) {
+  position:relative; top:auto; flex:0 0 auto; z-index:1;
+  padding:16px var(--modal-gutter); min-width:0;
+}
+.folio-dialog .folio-dialog-head h2:is(h2) {min-width:0;}
+.folio-dialog .folio-dialog-body,
+#contextDialog .folio-dialog-body,
+#generationDialog .folio-dialog-body,
+#deleteDialog .folio-dialog-body,
+#requestDialog .folio-dialog-body {
+  flex:1 1 auto; min-height:0; min-width:0;
+  overflow:auto; overscroll-behavior:contain; scrollbar-width:thin;
+  scroll-padding:16px; padding:22px var(--modal-gutter);
+}
+.folio-dialog .folio-dialog-body:focus-visible {outline:2px solid var(--focus);outline-offset:-2px;}
+.folio-dialog .folio-dialog-body>:last-child {margin-bottom:0;}
+#contextDialog .folio-dialog-body #specFields,#contextDialog .folio-dialog-body #settingsFields {min-width:0;}
+.folio-dialog .folio-dialog-actions,
+#contextDialog .folio-dialog-actions,
+#generationDialog .folio-dialog-actions {
+  position:relative; bottom:auto; z-index:1; flex:0 0 auto;
+  margin:0; padding:14px var(--modal-gutter); min-width:0;
+  border-top:1px solid var(--line); background:var(--surface);
+}
+.folio-dialog .folio-dialog-actions>* {max-width:100%;min-width:0;}
+.folio-dialog .folio-dialog-actions button {white-space:normal;overflow-wrap:anywhere;}
+#contextDialog .table-wrap {max-width:100%;}
+/* Нативное модальное окно удерживает фокус. Пока оно открыто, прокрутка фона запрещена. */
+html:has(dialog.folio-dialog[open]) {overflow:hidden;}
+@media(max-width:740px){
+  dialog.folio-dialog:is(#contextDialog,#generationDialog,#deleteDialog,#requestDialog){--modal-gutter:16px;max-height:calc(100dvh - 20px);}
+  .folio-dialog .folio-dialog-head:is(div){padding-block:10px;}
+  .folio-dialog .folio-dialog-body,#contextDialog .folio-dialog-body,#generationDialog .folio-dialog-body,#deleteDialog .folio-dialog-body,#requestDialog .folio-dialog-body{padding-block:18px;}
+  .folio-dialog .folio-dialog-actions,#contextDialog .folio-dialog-actions,#generationDialog .folio-dialog-actions{padding-block:10px;}
+}
+@media(max-height:460px){
+  dialog.folio-dialog:is(#contextDialog,#generationDialog,#deleteDialog,#requestDialog){max-height:calc(100dvh - 12px);}
+  .folio-dialog .folio-dialog-head:is(div){padding-block:6px;}
+  .folio-dialog .folio-dialog-actions,#contextDialog .folio-dialog-actions,#generationDialog .folio-dialog-actions{padding-block:6px;}
+  .folio-dialog .folio-dialog-body,#contextDialog .folio-dialog-body,#generationDialog .folio-dialog-body,#deleteDialog .folio-dialog-body,#requestDialog .folio-dialog-body{padding-block:12px;}
+}
+
+
+#contextDialog [data-dialog-editor] {min-width:0;}
+#contextDialog [data-dialog-result-actions] {justify-content:flex-end;}
+#contextDialog #specSavedResult h3 {margin-bottom:8px;}
+
+/* Стили спецификации: folio-spec-style.html. */
+
+.spec-options {display:grid;gap:12px;margin-top:16px;min-width:0;}
+.spec-options details.current-spec {margin:0;}
+.spec-options #relatedCount {margin-left:auto;font-size:12px;}
+.spec-options .related-picker {display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:none;border:0;padding:0;}
+.related-list {display:grid;gap:8px;margin-top:12px;}
+.related-card {border:1px solid var(--line);border-radius:8px;min-width:0;background:var(--surface);}
+.related-head {display:flex;align-items:center;gap:12px;padding:12px;justify-content:space-between;}
+.related-head>div {min-width:0;overflow-wrap:anywhere;display:grid;gap:3px;}
+.related-head span {font-size:12px;color:var(--muted);}
+.related-card .related-path {border:0;border-top:1px solid var(--line);margin:0;border-radius:0;}
+.related-card .related-path>summary {font-size:12px;overflow-wrap:anywhere;padding:8px 12px;color:var(--muted);}
+.related-card .related-path>.accordion-content {padding:12px;}
+.spec-options .strict-check {display:flex;align-items:center;gap:8px;}
+#validation[data-state=warning] .connect-preview-title,#updateValidationState[data-state=warning] {color:var(--warning);}
+#validation[data-state=neutral] .connect-preview-title {color:var(--muted);}
+.connect-warnings button {margin:8px 0;}
+#connectOptions {border:1px solid var(--line);border-radius:8px;margin-top:12px;}
+#connectOptions .connect-options {margin:0;padding:12px 16px;}
+#connectOptions .connect-options-body {padding:16px;border-top:1px solid var(--line);}
+#connectEditor .connect-footer .spec-help {font-size:13px;color:var(--muted);}
+#updateSelected {margin:12px 0;}
+#updateValidationState {margin:12px 0;color:var(--muted);}
+#specComparison {display:block;padding:14px;overflow-wrap:anywhere;}
+#specComparison[hidden] {display:none;}
+#specComparison .connect-warnings {border-top:0;margin-top:8px;padding-top:0;}
+#specComparison .connect-warnings[hidden] {display:none;}
+#specComparison details {margin-top:8px;}
+#specComparison pre {white-space:pre-wrap;overflow-wrap:anywhere;}
+.spec-result-links {display:flex;gap:16px;flex-wrap:wrap;align-items:center;}
+
+.spec-version-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;}.spec-version-actions button{font-size:12px;padding:5px 8px;}
+
+/* Стили интеграции: folio-integration-style.html. */
+
+#contextDialog [data-panel=integration] .folio-dialog-body {display:block;}
+#contextDialog .proxy-action-row {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+#contextDialog .proxy-action-row .actions {margin:0;margin-left:auto;}
+#contextDialog .proxy-action-row #proxyStatus {margin:0;}
+#contextDialog .connected {color:var(--success);font-weight:600;}
+#contextDialog .proxy-connection {margin-top:24px;padding-top:20px;border-top:1px solid var(--line);}
+#contextDialog .integration-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;}
+#contextDialog .integration-heading h3,#contextDialog .integration-heading span {margin:0;}
+#contextDialog .integration-value {display:flex;align-items:center;gap:6px;background:var(--canvas);border:1px solid var(--line);border-radius:var(--radius);padding:6px 8px 6px 12px;min-width:0;}
+#contextDialog .integration-value :is(code,output) {flex:1;min-width:0;overflow-wrap:anywhere;font-family:var(--font-code);font-size:12px;user-select:all;}
+#contextDialog .integration-icon:is(button) {display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;min-width:36px;min-height:36px;padding:0;background:transparent;border:1px solid transparent;color:var(--muted);}
+#contextDialog .integration-icon:hover {background:var(--accent-soft);color:var(--ink);}
+#contextDialog .integration-icon[aria-pressed=true] {background:var(--accent-soft);color:var(--accent);}
+#contextDialog .key-actions {display:flex;justify-content:flex-end;margin-top:8px;}
+#contextDialog .key-action {border:0;background:transparent;color:var(--accent);padding-inline:8px;}
+#contextDialog #rotateConfirm {margin:12px 0 0;}
+#contextDialog #rotateConfirm p {margin-top:0;}
+#contextDialog .integration-example {margin-top:20px;}
+#contextDialog .integration-code {position:relative;background:var(--code);color:var(--code-ink);border-radius:var(--radius);min-width:0;}
+#contextDialog .integration-code pre {background:transparent;padding:46px 14px 14px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;}
+#contextDialog .integration-code .integration-icon {position:absolute;top:6px;right:6px;color:var(--code-ink);}
+#contextDialog .integration-code .integration-icon:hover {background:#ffffff20;}
+#contextDialog [data-panel=integration] .accordion-content h3 {margin-top:16px;}
+#contextDialog [data-panel=integration] .accordion-content a {display:inline-block;margin-top:12px;}
+#contextDialog [data-panel=settings] .dialog-settings-section {margin-top:20px;padding-top:20px;}
+#contextDialog [data-panel=settings] #publicationPolicy {margin:0;}
+#contextDialog #bodyFieldsGroup {margin:12px 0 0;}
+@media(max-width:480px){ #contextDialog .proxy-action-row {align-items:flex-start;flex-direction:column;}#contextDialog .proxy-action-row .actions {margin-left:0;}}
+
+
+#contextDialog #proxyConnected.proxy-connection {margin:20px 0 0;padding:16px 0 0;}
+#contextDialog #proxyConnected .hint {margin-bottom:0;}
+#contextDialog .key-actions {margin-top:0;}
+#contextDialog .integration-code pre {padding-top:38px;}
+@media(max-width:740px){ #contextDialog .integration-icon:is(button) {width:44px;min-width:44px;min-height:44px;} }
+
+/* Стили активности: folio-activity-stage5-style.html. */
+
+.folio-activity .metric-error strong {color:var(--danger);}.folio-activity #activityRecords{margin-top:28px;}.folio-activity .activity-results{gap:10px;flex-wrap:wrap;}.folio-activity #logLimit{margin-right:auto;}.folio-activity #logSort{width:auto;max-width:100%;min-height:34px;font-size:12px;}.log-sort-label{font-size:12px;color:var(--muted);margin:0;}.folio-activity .activity-table tbody tr{cursor:pointer;}.folio-activity .activity-table tbody td{padding-block:12px;}.folio-activity .activity-table tbody tr.error-row td{background:#fbf5f4;}.folio-activity .activity-table tbody tr:hover td,.folio-activity .activity-table tbody tr:focus-within td{background:var(--accent-soft);}.folio-activity .activity-table .request-open:is(button){font-size:21px;line-height:1;min-width:32px;min-height:32px;padding:0 6px;background:transparent;border:1px solid transparent;color:var(--muted);}.folio-activity .activity-table .request-open:focus-visible{border-color:var(--focus);}.folio-activity .log-day,.folio-activity .log-time{display:block;}.folio-activity .log-day{font-size:11px;color:var(--muted);margin-bottom:3px;}.folio-activity .activity-table .method-label.is-get{color:#42634e;}.folio-activity .activity-table .method-label.is-post{color:#345e96;}.folio-activity .activity-table .method-label.is-patch,.folio-activity .activity-table .method-label.is-put{color:#826228;}.folio-activity .activity-table .method-label.is-delete{color:#a64b43;}.log-pagination{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:14px;}.log-pagination span{font-size:13px;color:var(--muted);}
+#requestDialog .request-id-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;}.request-id-line code{flex:1;overflow-wrap:anywhere;min-width:0;}.request-id-line button{font-size:12px;min-height:32px;padding:4px 8px;}
+#contextDialog #logUpload.has-file{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px;min-height:0;padding:14px;border-style:solid;flex-direction:row;}#logFileInfo{flex:1;min-width:0;overflow-wrap:anywhere;}#logFileInfo .hint,#logUploadPrompt .hint{display:block;margin-top:4px;}#contextDialog .dialog-help a,#contextDialog .dialog-help button{font-size:13px;text-decoration:underline;text-underline-offset:3px;}
+.import-summary{margin-top:16px;}.import-summary h3{font-size:16px;margin:0 0 10px;}.import-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}.import-metrics>div{background:var(--canvas);border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0;}.import-metrics span{display:block;font-size:12px;color:var(--muted);overflow-wrap:anywhere;}.import-metrics strong{display:block;font-size:24px;font-variant-numeric:tabular-nums;}.import-summary ul{margin:12px 0;padding-left:20px;color:var(--danger);}.import-summary li{overflow-wrap:anywhere;}
+@media(max-width:640px){.folio-activity .activity-table tbody tr{padding:12px;}.folio-activity .activity-table tbody td{padding:0;background:transparent!important;}.folio-activity .activity-table tbody tr.error-row{background:#fbf5f4;}.folio-activity .activity-table .request-open:is(button){min-width:44px;min-height:44px;}.folio-activity .activity-table tbody tr:focus-within,.folio-activity .activity-table tbody tr:hover{background:var(--accent-soft)}.folio-activity .activity-table td:nth-child(6){grid-area:3/2;}.folio-activity .activity-results{align-items:center;}.log-sort-label{display:none}.import-metrics>div{padding:8px;}.import-metrics strong{font-size:20px;}}
+
+.activity-extra-filters{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;}.activity-extra-filters label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);min-width:140px;}.activity-extra-filters input,.activity-extra-filters select{width:100%;max-width:220px;min-height:36px;}.analytics-extra{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0;}.analytics-extra>div,.analytics-panel{border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0;}.analytics-extra span{font-size:12px;color:var(--muted);display:block;}.analytics-extra strong{display:block;margin-top:5px;font-size:19px;font-variant-numeric:tabular-nums;}.analytics-panels{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;}.analytics-panel h3{font-size:15px;margin:0 0 14px;}.analytics-panel p{font-size:12px;color:var(--muted);margin:8px 0 0;}.analytics-bars{display:flex;align-items:stretch;gap:5px;overflow:auto;height:135px;padding-bottom:8px;}.analytics-bar{min-width:30px;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;}.analytics-bar>span{width:70%;max-width:44px;background:#819a86;border-radius:3px 3px 0 0;position:relative;}.analytics-bar i{display:block;background:#bf7971;position:absolute;bottom:0;width:100%;}.analytics-bar small{font-size:10px;color:var(--muted);}.analytics-status{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px;}.analytics-endpoints,.analytics-cleanup{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:8px;}.analytics-endpoints summary{font-weight:600;cursor:pointer;}.analytics-endpoints[open] summary{margin-bottom:12px;}.analytics-cleanup h3{font-size:16px;margin:0 0 8px;}.analytics-cleanup p{font-size:13px;color:var(--muted);}.analytics-cleanup input{max-width:360px;display:block;}.analytics-cleanup .actions{margin-top:12px;}#activityTrend{padding:0!important;}@media(max-width:700px){.analytics-panels{grid-template-columns:1fr}.analytics-extra{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-extra strong{font-size:17px}}
+
+.contract-check-content{padding:12px 0;overflow-wrap:anywhere;min-width:0;}
+.contract-check-content p{margin:8px 0;font-size:13px;line-height:1.55;}
+.contract-check-content .contract-issue{color:#9c402c;}
+.contract-check-content .analytics-extra{margin-bottom:10px;}
+#contractFindingsTable{overflow-x:auto;max-width:100%;}
+#contractFindingsTable table{min-width:620px;}

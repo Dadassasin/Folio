@@ -1,0 +1,1653 @@
+# Спецификация собственного HTTP API Folio.
+openapi: 3.0.3
+info:
+  title: Folio API
+  version: 5.2.0
+  description: Управление независимыми API.
+paths:
+  /:
+    get:
+      summary: GET /
+      operationId: get_
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /connect:
+    get:
+      summary: GET /connect
+      operationId: get_connect
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /login:
+    get:
+      summary: GET /login
+      operationId: get_login
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /auth/yandex/start:
+    get:
+      summary: GET /auth/yandex/start
+      operationId: get_auth_yandex_start
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+        '303':
+          description: Перенаправление OAuth
+  /auth/yandex/callback:
+    get:
+      summary: GET /auth/yandex/callback
+      operationId: get_auth_yandex_callback
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+        '303':
+          description: Перенаправление OAuth
+  /api/session:
+    get:
+      summary: GET /api/session
+      operationId: get_api_session
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+    post:
+      summary: POST /api/session
+      operationId: post_api_session
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SessionInput'
+    delete:
+      summary: DELETE /api/session
+      operationId: delete_api_session
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+  /help:
+    get:
+      summary: GET /help
+      operationId: get_help
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /help/integration:
+    get:
+      summary: GET /help/integration
+      operationId: get_help_integration
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /help/import:
+    get:
+      summary: GET /help/import
+      operationId: get_help_import
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /help/openapi:
+    get:
+      summary: GET /help/openapi
+      operationId: get_help_openapi
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /help/start:
+    get:
+      summary: GET /help/start
+      operationId: get_help_start
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /help/privacy:
+    get:
+      summary: GET /help/privacy
+      operationId: get_help_privacy
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /help/generation:
+    get:
+      summary: GET /help/generation
+      operationId: get_help_generation
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /help/activity:
+    get:
+      summary: GET /help/activity
+      operationId: get_help_activity
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /help/troubleshooting:
+    get:
+      summary: GET /help/troubleshooting
+      operationId: get_help_troubleshooting
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /health:
+    get:
+      summary: GET /health
+      operationId: get_health
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /api/spec/validate:
+    post:
+      summary: POST /api/spec/validate
+      operationId: post_api_spec_validate
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectInput'
+  /api/spec/fetch:
+    post:
+      summary: POST /api/spec/fetch
+      operationId: post_api_spec_fetch
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - url
+              properties:
+                url:
+                  type: string
+  /api/projects:
+    get:
+      summary: GET /api/projects
+      operationId: get_api_projects
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+    post:
+      summary: POST /api/projects
+      operationId: post_api_projects
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+        '201':
+          description: Создано
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectInput'
+  /api/projects/{api_id}:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: GET /api/projects/{api_id}
+      operationId: get_api_projects_api_id
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+    patch:
+      summary: PATCH /api/projects/{api_id}
+      operationId: patch_api_projects_api_id
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectInput'
+    delete:
+      summary: DELETE /api/projects/{api_id}
+      operationId: delete_api_projects_api_id
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeleteInput'
+  /api/projects/{api_id}/spec:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: GET /api/projects/{api_id}/spec
+      operationId: get_api_projects_api_id_spec
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+    post:
+      summary: POST /api/projects/{api_id}/spec
+      operationId: post_api_projects_api_id_spec
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectInput'
+  /api/projects/{api_id}/spec/versions:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: GET /api/projects/{api_id}/spec/versions
+      operationId: get_api_projects_api_id_spec_versions
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+  /api/projects/{api_id}/spec/preview:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    post:
+      summary: POST /api/projects/{api_id}/spec/preview
+      operationId: post_api_projects_api_id_spec_preview
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectInput'
+  /api/projects/{api_id}/spec/restore-draft:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    post:
+      summary: POST /api/projects/{api_id}/spec/restore-draft
+      operationId: post_api_projects_api_id_spec_restore-draft
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - spec_id
+              properties:
+                spec_id:
+                  type: string
+  /api/projects/{api_id}/logs/preview:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    post:
+      summary: POST /api/projects/{api_id}/logs/preview
+      operationId: post_api_projects_api_id_logs_preview
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LogImport'
+  /projects/{api_id}/specs/{spec_id}/openapi:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: spec_id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: GET /projects/{api_id}/specs/{spec_id}/openapi
+      operationId: get_projects_api_id_specs_spec_id_openapi
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /api/projects/{api_id}/token:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    post:
+      summary: POST /api/projects/{api_id}/token
+      operationId: post_api_projects_api_id_token
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConnectionKeyInput'
+  /api/projects/{api_id}/share:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: GET /api/projects/{api_id}/share
+      operationId: get_api_projects_api_id_share
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+    post:
+      summary: POST /api/projects/{api_id}/share
+      operationId: post_api_projects_api_id_share
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+  /share/{api_id}/{share_token}:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: share_token
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: GET /share/{api_id}/{share_token}
+      operationId: get_share_api_id_share_token
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /api/projects/{api_id}/logs:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: GET /api/projects/{api_id}/logs
+      operationId: get_api_projects_api_id_logs
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+    post:
+      summary: POST /api/projects/{api_id}/logs
+      operationId: post_api_projects_api_id_logs
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - IngestKey: []
+      - SessionCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Log'
+    delete:
+      summary: DELETE /api/projects/{api_id}/logs
+      operationId: delete_api_projects_api_id_logs
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/projects/{api_id}/logs/revision:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: GET /api/projects/{api_id}/logs/revision
+      operationId: get_api_projects_api_id_logs_revision
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+  /api/projects/{api_id}/logs/batch:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    post:
+      summary: POST /api/projects/{api_id}/logs/batch
+      operationId: post_api_projects_api_id_logs_batch
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - IngestKey: []
+      - SessionCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LogBatch'
+  /api/projects/{api_id}/logs/import:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    post:
+      summary: POST /api/projects/{api_id}/logs/import
+      operationId: post_api_projects_api_id_logs_import
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - IngestKey: []
+      - SessionCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LogImport'
+  /api/projects/{api_id}/stats:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: GET /api/projects/{api_id}/stats
+      operationId: get_api_projects_api_id_stats
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+  /api/projects/{api_id}/document-preview:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: GET /api/projects/{api_id}/document-preview
+      operationId: get_api_projects_api_id_document-preview
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+  /api/projects/{api_id}/generate:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    post:
+      summary: POST /api/projects/{api_id}/generate
+      operationId: post_api_projects_api_id_generate
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+        '202':
+          description: Задача поставлена в очередь; опрашивайте /runs/{job_id}
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenerationInput'
+  /api/projects/{api_id}/generation/estimate:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    post:
+      summary: POST /api/projects/{api_id}/generation/estimate
+      operationId: post_api_projects_api_id_generation_estimate
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/projects/{api_id}/runs:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: GET /api/projects/{api_id}/runs
+      operationId: get_api_projects_api_id_runs
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+  /api/projects/{api_id}/runs/{run_id}:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: run_id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: GET /api/projects/{api_id}/runs/{run_id}
+      operationId: get_api_projects_api_id_runs_run_id
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+  /api/projects/{api_id}/runs/{run_id}/resume:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: run_id
+      in: path
+      required: true
+      schema:
+        type: string
+    post:
+      summary: POST /api/projects/{api_id}/runs/{run_id}/resume
+      operationId: post_api_projects_api_id_runs_run_id_resume
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenerationInput'
+  /api/projects/{api_id}/runs/{run_id}/restore:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: run_id
+      in: path
+      required: true
+      schema:
+        type: string
+    post:
+      summary: POST /api/projects/{api_id}/runs/{run_id}/restore
+      operationId: post_api_projects_api_id_runs_run_id_restore
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/projects/{api_id}/runs/{run_id}/cancel:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: run_id
+      in: path
+      required: true
+      schema:
+        type: string
+    post:
+      summary: POST /api/projects/{api_id}/runs/{run_id}/cancel
+      operationId: post_api_projects_api_id_runs_run_id_cancel
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      security:
+      - AdminToken: []
+      - SessionCookie: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+  /projects/{api_id}:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: GET /projects/{api_id}
+      operationId: get_projects_api_id
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /projects/{api_id}/docs:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: GET /projects/{api_id}/docs
+      operationId: get_projects_api_id_docs
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /projects/{api_id}/docs.md:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: GET /projects/{api_id}/docs.md
+      operationId: get_projects_api_id_docs_md
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /projects/{api_id}/openapi:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: GET /projects/{api_id}/openapi
+      operationId: get_projects_api_id_openapi
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /projects/{api_id}/runs/{run_id}/docs:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: run_id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: GET /projects/{api_id}/runs/{run_id}/docs
+      operationId: get_projects_api_id_runs_run_id_docs
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /projects/{api_id}/runs/{run_id}/docs.md:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    - name: run_id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: GET /projects/{api_id}/runs/{run_id}/docs.md
+      operationId: get_projects_api_id_runs_run_id_docs_md
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /products:
+    get:
+      summary: GET /products
+      operationId: get_products
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+    post:
+      summary: POST /products
+      operationId: post_products
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+        '201':
+          description: Создано
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+  /products/{id}:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: GET /products/{id}
+      operationId: get_products_id
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+    delete:
+      summary: DELETE /products/{id}
+      operationId: delete_products_id
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+        '204':
+          description: Удалено без тела ответа
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+  /stats:
+    get:
+      summary: GET /stats
+      operationId: get_stats
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /spec:
+    post:
+      summary: POST /spec
+      operationId: post_spec
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectInput'
+  /generate:
+    post:
+      summary: POST /generate
+      operationId: post_generate
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+        '202':
+          description: Задача поставлена в очередь; опрашивайте /runs/{job_id}
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GenerationInput'
+  /docs:
+    get:
+      summary: GET /docs
+      operationId: get_docs
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /docs.md:
+    get:
+      summary: GET /docs.md
+      operationId: get_docs_md
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /projects/{api_id}/overview:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: GET /projects/{api_id}/overview
+      operationId: get_projects_api_id_overview
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /projects/{api_id}/spec:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: GET /projects/{api_id}/spec
+      operationId: get_projects_api_id_spec
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /projects/{api_id}/logs:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: GET /projects/{api_id}/logs
+      operationId: get_projects_api_id_logs
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /projects/{api_id}/import:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: GET /projects/{api_id}/import
+      operationId: get_projects_api_id_import
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /projects/{api_id}/runs:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: GET /projects/{api_id}/runs
+      operationId: get_projects_api_id_runs
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /projects/{api_id}/integration:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: GET /projects/{api_id}/integration
+      operationId: get_projects_api_id_integration
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+  /projects/{api_id}/settings:
+    parameters:
+    - name: api_id
+      in: path
+      required: true
+      schema:
+        type: string
+    get:
+      summary: GET /projects/{api_id}/settings
+      operationId: get_projects_api_id_settings
+      responses:
+        '200':
+          description: Успешный ответ
+        '400':
+          description: Ошибка валидации
+        '401':
+          description: Требуется вход
+        '403':
+          description: Доступ запрещён
+components:
+  securitySchemes:
+    AdminToken:
+      type: apiKey
+      in: header
+      name: X-Admin-Token
+    IngestKey:
+      type: apiKey
+      in: header
+      name: X-Ingest-Key
+    SessionCookie:
+      type: apiKey
+      in: cookie
+      name: autodoc_session
+  schemas:
+    ProjectInput:
+      type: object
+      description: Передайте yaml (исходный текст) или spec (JSON OpenAPI). base_url
+        используется как адрес исходного API при явно включённом прокси.
+      properties:
+        name:
+          type: string
+          maxLength: 200
+        author:
+          type: string
+          maxLength: 200
+        description:
+          type: string
+          maxLength: 2000
+        base_url:
+          type: string
+          format: uri
+        source_url:
+          type: string
+          format: uri
+          description: Исходный адрес файла OpenAPI для разрешения относительных серверов;
+            файл не скачивается.
+        yaml:
+          type: string
+        spec:
+          type: object
+        related_files:
+          type: object
+          additionalProperties:
+            type: string
+          description: Связанные YAML/JSON по относительным путям или исходным HTTP(S)
+            URL. Без сетевой загрузки.
+        root_path:
+          type: string
+          maxLength: 2048
+        strict_validation:
+          type: boolean
+          default: false
+        expected_spec_id:
+          type: string
+          description: 'При замене: идентификатор версии, с которой выполнено сравнение'
+        capture_bodies:
+          type: boolean
+          description: По умолчанию false
+        defer_key:
+          type: boolean
+          default: false
+          description: При создании проекта отложить выпуск ключа до подключения прокси
+            или отправки записей.
+        body_fields:
+          type: array
+          description: 'Empty: automatic OpenAPI filtering. Non-empty: manual allowlist.'
+          items:
+            type: string
+        proxy_enabled:
+          type: boolean
+    ConnectionKeyInput:
+      type: object
+      properties:
+        initialize:
+          type: boolean
+          default: false
+          description: Создать ключ только при его отсутствии; иначе 409. Без флага
+            заменяет существующий ключ.
+    Log:
+      type: object
+      required:
+      - request_id
+      - timestamp
+      - method
+      - path
+      - status_code
+      - duration_ms
+      properties:
+        request_id:
+          type: string
+          maxLength: 128
+        timestamp:
+          type: string
+          format: date-time
+        method:
+          type: string
+          enum:
+          - GET
+          - POST
+          - PUT
+          - PATCH
+          - DELETE
+          - HEAD
+          - OPTIONS
+          - TRACE
+        path:
+          type: string
+          maxLength: 2048
+        route:
+          type: string
+        status_code:
+          type: integer
+          minimum: 100
+          maximum: 599
+        duration_ms:
+          type: number
+          minimum: 0
+          maximum: 3600000
+        request_body:
+          description: JSON-тело запроса
+        response_body:
+          description: JSON-тело ответа
+        request_content_type:
+          type: string
+          description: MIME-тип запроса, если известен
+        response_content_type:
+          type: string
+          description: MIME-тип ответа, если известен
+        request_body_present:
+          type: boolean
+          description: true при явно переданном JSON null
+        response_body_present:
+          type: boolean
+          description: true при явно переданном JSON null
+    LogBatch:
+      type: object
+      required:
+      - logs
+      properties:
+        logs:
+          type: array
+          items:
+            $ref: '#/components/schemas/Log'
+    LogImport:
+      type: object
+      required:
+      - format
+      - content
+      properties:
+        format:
+          type: string
+          enum:
+          - json
+          - jsonl
+          - csv
+        content:
+          type: string
+    SessionInput:
+      type: object
+      required:
+      - token
+      properties:
+        token:
+          type: string
+          description: Административный токен; не хранится в браузере
+    DeleteInput:
+      type: object
+      required:
+      - confirm
+      properties:
+        confirm:
+          type: string
+          description: Точное название API для необратимого удаления
+    GenerationInput:
+      type: object
+      properties:
+        async:
+          type: boolean
+          description: 'true: вернуть 202 и выполнять в фоне; в облаке и для больших
+            API включается автоматически'
+        max_tokens:
+          type: integer
+          minimum: 1
+          description: Лимит учтённых токенов на задачу
+        max_rub:
+          type: string
+          description: Необязательный предел оценки RUB; требует тарифов на сервере
+        acknowledge_uncertain:
+          type: boolean
+          description: Подтверждение ручного повтора запроса с неизвестным результатом
+    Error:
+      type: object
+      properties:
+        error:
+          type: string

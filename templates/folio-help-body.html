@@ -1,0 +1,54 @@
+{# Основное содержимое разделов справки. #}{% if help_page=='openapi' %}<h1>Спецификации API</h1><h2>Загрузка по URL</h2><p>При добавлении API или обновлении OpenAPI раскройте «Загрузить по URL». Укажите публичный HTTPS-адрес файла без параметров и учётных данных. Folio загружает до восьми связанных файлов с того же хоста. Общий размер не более 2 МБ. Перенаправления и внутренние адреса запрещены. После проверки сохраните спецификацию. Для обновления повторите загрузку вручную.</p><h2>Восстановление версии</h2><p>В окне обновления OpenAPI раскройте «История спецификаций», нажмите «Восстановить» и проверьте сравнение. Сохранение создаёт новую запись истории, прежняя документация останется доступной до следующей генерации.</p><h2>Добавление API</h2><p>Загрузите YAML или JSON до 2 МБ (OpenAPI 3.0-3.2 или Swagger 2.0). Folio читает спецификацию. Для сбора запросов настройте прокси отдельно.</p><h2>Связанные файлы</h2><p>Добавьте файлы, на которые указывает <code>$ref</code>. Folio подставит путь, если имя файла совпадает однозначно. При необходимости укажите путь вручную. При ручной загрузке Folio не скачивает файлы по ссылкам. Можно добавить до 32 файлов общим размером до 2 МБ.</p><h2>Адреса и проверка</h2><p>Укажите URL файла, если в спецификации есть относительные адреса серверов или схем. При строгой проверке сохранить спецификацию можно только после успешной валидации. Файлы, из которых нельзя прочитать спецификацию, Folio отклоняет в любом режиме.</p><h2>Обновление</h2><p>Новая спецификация не заменяет опубликованный документ до успешной генерации новой версии.</p>{% elif help_page in ('integration','import') %}<h1>{{ 'Прокси и ключи' if help_page=='integration' else 'Форматы импорта' }}</h1>
+<p><code>X-Ingest-Key</code>: ключ одного проекта Folio. Не передавайте ключ администратора или токен исходного API.</p>{% if help_page=='integration' %}<h2>Сбор запросов через прокси</h2><p>Откройте «Сбор запросов», выберите «Через прокси» и введите базовый адрес своего API. Нажмите «Подключить прокси». Если ключа ещё нет, Folio создаст его автоматически. Скопируйте адрес через Folio и передавайте ключ в заголовке <code>X-Folio-Proxy-Key</code>. Не убирайте заголовки авторизации исходного API.</p><p>Для внешнего API используется HTTPS на порту 443. При локальном тестировании разрешён только настроенный адрес 127.0.0.1: укажите порт исходного API в <code>PROXY_LOCAL_PORT</code> файла .env и перезапустите Folio. Порт 8000 запрещён.</p><h2>Ключ подключения</h2><p>Один ключ применяется для прокси и прямой отправки записей. Для отправки без прокси выберите «Прямая отправка». Если ключа нет, нажмите «Создать ключ». Оба способа могут работать одновременно. Существующий ключ не меняется при сохранении адреса. После перезагрузки страницы раскрыть исходное значение невозможно: сохраните его при создании. При потере подтвердите замену и обновите ключ во всех клиентах.</p>{% endif %}
+<h2>Минимальная запись</h2><pre tabindex="0">{
+  "request_id": "unique-id",
+  "timestamp": "2026-11-25T12:00:00Z",
+  "method": "GET",
+  "path": "/items/42",
+  "status_code": 200,
+  "duration_ms": 12.5
+}</pre><p>Задайте уникальный <code>request_id</code> для каждого запроса. При повторной отправке с тем же идентификатором Folio пропустит запись. В <code>timestamp</code> укажите часовой пояс, в <code>duration_ms</code> длительность в миллисекундах. Указывайте фактический путь, например <code>/items/42</code>. Параметры строки запроса не сохраняются. Тела запроса и ответа необязательны; Folio сохраняет только разрешённые поля.</p>
+{% if help_page=='import' %}
+<h2>Поля записи</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Поля записи"><table><thead><tr><th>Поле</th><th>Назначение</th></tr></thead><tbody><tr><td><code>request_id</code></td><td>Уникальный идентификатор запроса</td></tr><tr><td><code>timestamp</code></td><td>Дата и время с часовым поясом</td></tr><tr><td><code>method</code></td><td>HTTP-метод</td></tr><tr><td><code>path</code></td><td>Фактический путь запроса</td></tr><tr><td><code>status_code</code></td><td>HTTP-статус</td></tr><tr><td><code>duration_ms</code></td><td>Длительность в миллисекундах</td></tr><tr><td><code>request_body</code>, <code>response_body</code></td><td>Необязательные тела запроса и ответа</td></tr></tbody></table></div>
+<h2>JSON / JSONL / CSV</h2><p>В JSON передайте объект или массив объектов. В JSONL запишите по одному объекту на строку. В CSV первая строка содержит имена полей. Если в ячейке есть JSON, экранируйте кавычки по правилам CSV.</p><pre tabindex="0">request_id,timestamp,method,path,status_code,duration_ms
+event-1,2026-11-25T12:00:00Z,GET,/items/42,200,12.5</pre><p>За один импорт можно добавить до 5000 записей, размер файла до 1 МБ. Folio проверит файл при выборе. Если часть записей содержит ошибки, можно импортировать остальные.</p>
+{% else %}
+<h2>Проверка через curl</h2><pre tabindex="0">curl -X POST 'https://YOUR_FOLIO_HOST/api/projects/API_ID/logs' \
+  -H 'Content-Type: application/json' \
+  -H 'X-Ingest-Key: YOUR_INGEST_KEY' \
+  -d '{"request_id":"unique-id","timestamp":"2026-11-25T12:00:00Z","method":"GET","path":"/items/42","status_code":200,"duration_ms":12.5}'</pre>
+<h2>Python</h2><pre tabindex="0"># Выполняйте после основного ответа приложения, например в фоновой очереди.
+import os, json, urllib.request
+def send_log(event):
+    request = urllib.request.Request(os.environ['AUTODOC_LOG_URL'],
+        data=json.dumps(event).encode(), headers={
+            'Content-Type':'application/json',
+            'X-Ingest-Key':os.environ['AUTODOC_INGEST_KEY']})
+    try:
+        urllib.request.urlopen(request, timeout=2).close()
+    except Exception:
+        pass  # Запишите сбой в собственный мониторинг; не ломайте основной API.</pre>
+<h2>Node.js</h2><pre tabindex="0">// Отправляйте после завершения основного запроса; request_id сохраняйте при повторе.
+async function sendLog(event) {
+  try {
+    const response = await fetch(process.env.AUTODOC_LOG_URL, {
+      method: 'POST', signal: AbortSignal.timeout(2000),
+      headers: {'Content-Type':'application/json',
+        'X-Ingest-Key':process.env.AUTODOC_INGEST_KEY},
+      body: JSON.stringify(event)
+    });
+    if (!response.ok) console.warn('Folio log delivery failed', response.status);
+  } catch { /* Собственный мониторинг; основной ответ не менять. */ }
+}</pre>
+<h2>ASP.NET Core</h2><pre tabindex="0">// В фоновой службе, с HttpClient из IHttpClientFactory.
+using var request = new HttpRequestMessage(HttpMethod.Post, logUrl);
+request.Headers.Add("X-Ingest-Key", ingestKey);
+request.Content = JsonContent.Create(logEvent);
+try {
+    using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(2));
+    using var response = await client.SendAsync(request, timeout.Token);
+    // Неуспешный статус учитывайте в мониторинге доставки.
+} catch (Exception) { /* Не изменяйте основной ответ API. */ }</pre>
+<p>В ASGI или FastAPI измерьте время работы обработчика, сохраните статус и отправьте запись после ответа с помощью фоновой задачи. Не читайте потоковое тело ради журналирования и не сохраняйте Authorization/Cookie.</p><p>Храните ключи в переменных окружения или Lockbox. После отправки откройте «Активность» и проверьте, появилась ли запись. При сбое доставки запрос к исходному API может быть успешным, даже если записи в Folio нет.</p>
+{% endif %}
+{% else %}{% include "folio-help-articles.html" %}{% endif %}

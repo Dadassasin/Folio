@@ -1,0 +1,2 @@
+# Зависимости Python для развёртывания облачных функций.
+-r requirements-cloud.lock

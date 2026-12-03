@@ -1,0 +1,19 @@
+﻿ЭТАП 4. ИМПОРТ ЖУРНАЛОВ ИЗ ФАЙЛА
+
+Предпочтительный вариант – получить новую настоящую запись и импортировать её через интерфейс. Не используй ранее отправленный request_id.
+
+$sw = [System.Diagnostics.Stopwatch]::StartNew()
+$r = Invoke-WebRequest -UseBasicParsing -Uri 'https://jsonplaceholder.typicode.com/posts/5' -TimeoutSec 25 -ErrorAction Stop
+$sw.Stop()
+
+$record = @{request_id=[guid]::NewGuid().ToString(); timestamp=[DateTimeOffset]::UtcNow.ToString('o'); method='GET'; path='/posts/5'; status_code=[int]$r.StatusCode; duration_ms=[int]$sw.ElapsedMilliseconds; request_body=$null; response_body=($r.Content | ConvertFrom-Json)}
+
+$file = Join-Path $env:TEMP 'folio-logs-real.json'
+[System.IO.File]::WriteAllText($file, (ConvertTo-Json -InputObject @($record) -Depth 20), [System.Text.UTF8Encoding]::new($false))
+explorer.exe /select,"$file"
+
+Выделенный JSON-файл загрузи через интерфейс импорта Folio. Это фактический HTTP-ответ и измеренное клиентское время обращения. Повтори импорт, чтобы показать пропуск дубликата. При необходимости используй готовый logs-demo.json из комплекта защиты (учебные записи).
+
+Если сетевой запрос завершился ошибкой, остановись и используй резервный файл logs-demo.json из этой же папки. В нём искусственные учебные записи, а не измерения. В интерфейсе открой «Активность» → «Загрузить записи», выбери файл, проверь предварительный просмотр и импортируй. Повтори загрузку того же файла: повторные записи должны определяться как дубликаты.
+
+Далее открой 05_Генерация.txt.

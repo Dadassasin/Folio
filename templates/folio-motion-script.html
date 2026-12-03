@@ -1,0 +1,18 @@
+{# Управляет анимациями интерфейса и диалогов. #}/* Анимация закрытия не меняет нативный API диалога и не удерживает фокус после закрытия. */
+const folioClosing=new WeakMap();
+function folioCancelClose(dialog){const state=folioClosing.get(dialog);if(!state)return;folioClosing.delete(dialog);delete dialog.dataset.motionClosing;state.animation?.cancel();state.resolve(false);}
+function folioClose(dialog){
+  if(!dialog?.open)return Promise.resolve(true);
+  if(folioClosing.has(dialog))return folioClosing.get(dialog).promise;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!dialog.animate){dialog.close();return Promise.resolve(true);}
+  const style=getComputedStyle(dialog),duration=parseFloat(style.getPropertyValue('--motion-exit'))||140;
+  const opacity=style.opacity,transform=style.transform;
+  let resolve;const promise=new Promise(r=>resolve=r);const state={promise,resolve,animation:null};folioClosing.set(dialog,state);
+  dialog.dataset.motionClosing='';
+  const animation=dialog.animate([{opacity,transform},{opacity:0,transform:'translateY(4px)'}],{duration,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});state.animation=animation;
+  const finish=()=>{if(folioClosing.get(dialog)!==state)return;folioClosing.delete(dialog);if(dialog.open)dialog.close();animation.cancel();delete dialog.dataset.motionClosing;resolve(true);};
+  animation.finished.then(finish,finish);setTimeout(finish,duration+80);
+  return promise;
+}
+// Учитываем изменение системной настройки, даже если закрытие уже выполняется.
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',e=>{if(e.matches)document.querySelectorAll('dialog[data-motion-closing]').forEach(d=>{folioClosing.get(d)?.animation?.finish();});});

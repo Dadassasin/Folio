@@ -1,0 +1,35 @@
+{# Самостоятельная страница аварийной недоступности. #}<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>503 | Folio</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20280%20340%22%3E%3Cpath%20fill%3D%22%23D5D2CB%22%20d%3D%22M118%2017%20Q118%2013%20122%2015%20L251%2070%20Q257%2073%20257%2080%20V265%20Q257%20271%20252%20269%20L212%20250%20V99%20Q212%2094%20207%2092%20L118%2051%20Z%22%2F%3E%3Cpath%20fill%3D%22%23828F83%22%20d%3D%22M74%2043%20Q74%2038%2078%2040%20L204%2099%20V297%20Q204%20302%20200%20300%20L159%20280%20V129%20Q159%20124%20155%20122%20L74%2081%20Z%22%2F%3E%3Cpath%20fill%3D%22%23313233%22%20d%3D%22M17%2071%20Q17%2061%2025%2066%20L151%20127%20V330%20Q151%20335%20147%20332%20L22%20264%20Q17%20261%2017%20255%20Z%22%2F%3E%3C%2Fsvg%3E"><style>
+:root {
+  --canvas:#f6f5f2; --surface:#fff; --ink:#292b2c; --muted:#626761; --line:#e2e1dd; --line-strong:#c7c9c3;
+  --sage:#859486; --accent:#45644e; --accent-soft:#e8ede7; --action:#292b2c; --action-hover:#414745;
+  --danger:#a83132; --danger-soft:#f9ecea; --success:#386344; --warning:#815811; --warning-soft:#faf1dc; --focus:#45644e;
+  --code:#282b29; --code-ink:#edf0eb; --code-muted:#b2c4ad;
+  --font-ui:'IBM Plex Sans','Segoe UI',Arial,sans-serif; --font-code:'IBM Plex Mono','Cascadia Mono','DejaVu Sans Mono',monospace; --font-display:Georgia,'Times New Roman',serif;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px;
+  --radius:6px; --radius-dialog:12px; --control:40px; --button:36px; --duration:150ms; --disclosure:200ms;
+  --shell:1440px;
+}
+
+</style>
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.6 var(--font-ui);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}header{width:100%;max-width:1180px;margin:auto;padding:20px 36px;display:flex;align-items:center;justify-content:space-between}header{margin-top:0;border-bottom:1px solid var(--line)}header svg{width:100px;height:auto;display:block}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}main{flex:1;display:grid;place-items:center;padding:44px 20px;text-align:center}.content{max-width:620px;width:100%}.diagram{width:min(100%,500px);margin:auto;display:block;color:var(--accent)}h1{font-size:clamp(28px,5vw,43px);line-height:1.13;letter-spacing:-.035em;margin:12px 0;font-weight:650}p{color:var(--muted);max-width:460px;margin:12px auto 28px}.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line-strong);border-radius:8px;min-height:44px;padding:9px 18px;font:inherit;font-weight:600;background:var(--surface);color:var(--ink);cursor:pointer}.primary{background:var(--action);color:var(--surface);border-color:var(--action)}.btn:hover{text-decoration:none;filter:brightness(.94)}.btn:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:3px}.status{font:12px var(--font-code);letter-spacing:.07em;color:var(--muted)}.pulse{animation:move 3s ease-in-out infinite}@keyframes move{0%{transform:translateX(0);opacity:0}15%{opacity:1}75%{transform:translateX(110px);opacity:1}100%{transform:translateX(110px);opacity:0}}@media(prefers-reduced-motion:reduce){.pulse{animation:none}}@media(max-width:480px){header{padding:16px 20px}main{padding:28px 16px}.actions{flex-direction:column}.btn{width:100%}}
+</style></head><body><header><a href="/" aria-label="Folio, главная"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 885 348" class="folio-logo" width="885" height="348" role="img" aria-label="Folio">
+  <title>Folio</title>
+  <!-- Три параллельных листа. Видимые промежутки прозрачны. -->
+  <g>
+    <path fill="#D5D2CB" d="M118 17 Q118 13 122 15 L251 70 Q257 73 257 80 V265 Q257 271 252 269 L212 250 V99 Q212 94 207 92 L118 51 Z"/>
+    <path fill="#828F83" d="M74 43 Q74 38 78 40 L204 99 V297 Q204 302 200 300 L159 280 V129 Q159 124 155 122 L74 81 Z"/>
+    <path fill="#313233" d="M17 71 Q17 61 25 66 L151 127 V330 Q151 335 147 332 L22 264 Q17 261 17 255 Z"/>
+  </g>
+  <!-- Отдельно нарисованные буквы с засечками; не требуется шрифт или встроенное растровое изображение. -->
+  <g fill="#303132">
+    <path d="M311 79 H457 L462 124 H459 C449 101 436 85 407 84 H362 V170 H394 C414 170 423 159 427 141 H430 V206 H427 C423 188 414 176 394 176 H362 V249 C362 265 370 270 390 271 V273 H311 V271 C328 270 334 264 334 248 V104 C334 89 328 82 311 81 Z"/>
+    <path fill-rule="evenodd" d="M520 144 C558 144 590 172 590 210 C590 249 558 276 520 276 C482 276 450 249 450 210 C450 172 482 144 520 144 Z M520 148 C496 148 479 174 479 210 C479 246 496 272 520 272 C544 272 561 246 561 210 C561 174 544 148 520 148 Z"/>
+    <path d="M598 82 L638 74 V252 C638 265 642 269 655 271 V273 H597 V271 C610 269 614 264 614 252 V103 C614 91 609 85 598 84 Z"/>
+    <path d="M666 150 L706 141 V252 C706 265 710 269 724 271 V273 H666 V271 C678 269 682 264 682 252 V172 C682 159 678 153 666 152 Z"/>
+    <circle cx="692.5" cy="100.5" r="15.1"/>
+    <path fill-rule="evenodd" transform="translate(278 0)" d="M520 144 C558 144 590 172 590 210 C590 249 558 276 520 276 C482 276 450 249 450 210 C450 172 482 144 520 144 Z M520 148 C496 148 479 174 479 210 C479 246 496 272 520 272 C544 272 561 246 561 210 C561 174 544 148 520 148 Z"/>
+  </g>
+</svg></a><a href="/help">Справка</a></header><main><div class="content">
+<svg class="diagram" viewBox="0 0 500 218" role="img" aria-label="HTTP 503"><defs><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" stroke="currentColor" stroke-opacity=".08" fill="none"/></pattern></defs><rect x="1" y="1" width="498" height="216" rx="14" fill="url(#grid)"/><text x="250" y="166" font-size="170" text-anchor="middle" font-weight="700" letter-spacing="-12" fill="currentColor" opacity=".09">503</text><path d="M42 130H106V66H215" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M285 66H394V130H458" stroke="currentColor" stroke-width="2" stroke-dasharray="6 7" fill="none" opacity=".5"/><circle cx="42" cy="130" r="6" fill="currentColor"/><circle cx="106" cy="66" r="4" fill="currentColor"/><circle cx="458" cy="130" r="6" stroke="currentColor" fill="none" opacity=".5"/><circle class="pulse" cx="106" cy="66" r="4" fill="currentColor"/><rect x="224" y="40" width="52" height="52" rx="12" fill="var(--surface)" stroke="currentColor" stroke-width="1.5"/><path d="M241 69l7-7 6 6 8-8M241 57l21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+<div class="status">HTTP 503 Service Unavailable</div><h1>Сервис временно недоступен</h1><p>Некоторые функции Folio временно недоступны. Повторите попытку позже.</p><div class="actions"><a class="btn primary" href="/">На главную</a><a class="btn" href="/">Повторить</a></div></div></main></body></html>

@@ -1,0 +1,78 @@
+# Спецификация демонстрационного API товаров.
+openapi: 3.0.3
+info:
+  title: Products Demo API
+  version: 1.0.0
+  description: Учебный API каталога товаров для проекта №29.
+servers:
+  - url: https://example.invalid
+paths:
+  /products:
+    get:
+      summary: Получение списка товаров
+      operationId: listProducts
+      tags: [Products]
+      responses:
+        '200':
+          description: Список товаров
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Product' }
+    post:
+      summary: Создание нового товара
+      operationId: createProduct
+      tags: [Products]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ProductInput' }
+      responses:
+        '201':
+          description: Товар создан
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Product' }
+        '400': { description: Некорректные входные данные }
+  /products/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Идентификатор товара
+        schema: { type: string }
+    get:
+      summary: Получение товара по ID
+      operationId: getProduct
+      tags: [Products]
+      responses:
+        '200':
+          description: Информация о товаре
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Product' }
+        '404': { description: Товар не найден }
+    delete:
+      summary: Удаление товара
+      operationId: deleteProduct
+      tags: [Products]
+      responses:
+        '204': { description: Товар удалён }
+        '404': { description: Товар не найден }
+components:
+  schemas:
+    ProductInput:
+      type: object
+      required: [name, price]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 100 }
+        price: { type: number, minimum: 0 }
+    Product:
+      allOf:
+        - { $ref: '#/components/schemas/ProductInput' }
+        - type: object
+          required: [id]
+          properties:
+            id: { type: string }

@@ -1,0 +1,28 @@
+/* Отправляет запросы к Folio API и обрабатывает формы и ошибки. */
+function message(text,error=false){const n=$('contextDialog')?.open?$('contextMessage'):$('generationDialog')?.open?$('generationMessage'):$('message');if(n.id==='message'&&text&&!error){showToast(text);return;}n.textContent=text;n.classList.toggle('error',error);n.setAttribute('role',error?'alert':'status');if(error)visibleScroll(n);}
+function showError(error){if(!$('login').hidden)return;message(error.message||'Не удалось выполнить запрос. Повторите действие.',true);}
+function clearField(id){const n=$(id);n?.removeAttribute('aria-invalid');if($(id+'Error'))$(id+'Error').remove();if(n)n.setAttribute('aria-describedby',(n.getAttribute('aria-describedby')||'').split(' ').filter(x=>x!==id+'Error').join(' '));}
+function fieldError(id,error){if(!$('login').hidden)return;const n=$(id);if(!n||!n.checkVisibility()){showError(error);return}clearField(id);const e=el('p',error.message||String(error));e.id=id+'Error';e.className='field-error';e.setAttribute('role','alert');n.insertAdjacentElement('afterend',e);n.setAttribute('aria-invalid','true');n.setAttribute('aria-describedby',((n.getAttribute('aria-describedby')||'')+' '+e.id).trim());visibleScroll(n);}
+function requestError(message,status){const e=Error(message);e.status=status;return e;}
+async function request(path,method='GET',body){
+ const requestSession=csrf;method=method.toUpperCase();const read=method==='GET'||method==='HEAD';
+ if(serviceUnavailable&&!read)throw requestError('Сервис временно недоступен. Ввод сохранён.',503);
+ const payload=body===undefined?undefined:JSON.stringify(body);
+ if(payload!==undefined&&new TextEncoder().encode(payload).length>2400000)throw requestError('Размер запроса превышает допустимый. Уменьшите объём данных.',413);
+ let res;try{res=await fetch(path,{method,credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(read?45000:120000),headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},...(payload!==undefined?{body:payload}:{})});}
+ catch(e){markServiceUnavailable(navigator.onLine===false?'network':'gateway');throw requestError(read?'Нет ответа от сервиса. Повторите запрос.':'Не удалось подтвердить результат операции. Проверьте состояние перед повтором.',503);}
+ let data;try{data=await res.json()}catch{if([502,503,504].includes(res.status)||res.ok)markServiceUnavailable('gateway');throw requestError('Сервис вернул неожиданный ответ. Проверьте состояние перед повтором.',res.status||503);}
+ if(!res.ok){if(res.status===503&&data?.code==='database_unavailable')markServiceUnavailable('database');else if([502,504].includes(res.status)||(res.status===503&&(!data?.code||data.code==='configuration_unavailable')&&['/api/session','/api/status','/api/projects'].includes(path)))markServiceUnavailable('gateway');if(res.status===401&&path!=='/api/session'&&$('login').hidden&&requestSession===csrf)expireSession();const messages={413:'Размер запроса превышает допустимый.',429:'Слишком много запросов. Повторите позже.',502:'Сервис не ответил.',504:'Время ожидания истекло. Проверьте результат перед повтором.'};throw requestError(typeof data?.error==='string'?data.error:messages[res.status]||'Запрос не выполнен',res.status);}
+ if(!data||typeof data!=='object')throw requestError('Сервис вернул неожиданный ответ.',502);return data;
+}
+async function readResource(path){
+ // При чтении документа или спецификации возможен переход по закрытому подписанному URL хранилища. Блокировка или
+ // ошибка чтения артефакта не доказывает недоступность всего приложения.
+ let res;try{res=await fetch(path,{credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(45000)});}catch{if(navigator.onLine===false)markServiceUnavailable('network');throw requestError('Не удалось загрузить документ. Проверьте подключение и повторите.',503);}
+ return res;
+}
+async function busy(button,fn,onError=showError){if(button.disabled)return;button.disabled=true;try{await fn()}catch(e){onError(e)}finally{button.disabled=button.id==='saveSpec'?!!project?.active_job_id||!specPreview:button.id==='previewSpec'?!!project?.active_job_id:button.id==='commitImport'?!importChecked:button.id==='cancelGeneration'?!!currentJob?.cancel_requested:false}}
+function form(id,fn,field){$(id)?.addEventListener('submit',async e=>{e.preventDefault();const b=e.submitter||e.target.querySelector('button[type=submit],button.primary');await busy(b,fn,field?e=>fieldError(field,e):showError);});}
+function table(target,headers,rows,empty='Записей пока нет'){const holder=$(target);holder.replaceChildren();if(!rows.length){holder.append(typeof empty==='string'?box(empty):empty);return}const wrap=el('div');wrap.className='table-wrap';wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label',headers.join(', '));const t=el('table'),head=el('thead'),tr=el('tr');headers.forEach(h=>tr.append(el('th',h)));head.append(tr);t.append(head);const b=el('tbody');rows.forEach(row=>{const r=el('tr');row.forEach(value=>{const c=el('td');c.append(value instanceof Node?value:document.createTextNode(value??'Нет данных'));r.append(c)});b.append(r)});t.append(b);wrap.append(t);holder.append(wrap);}
+function method(text){const n=el('code',text);n.className='method-label is-'+text.toLowerCase();return n}
+function compatibility(target,data){const n=$(target);n.hidden=false;n.replaceChildren();if(!data.warnings?.length)n.append(el('p','OpenAPI проверен. Работа API не проверялась.'));else{n.append(el('strong','Что нужно уточнить'));const ul=el('ul');data.warnings.forEach(t=>ul.append(el('li',t)));n.append(ul);}}

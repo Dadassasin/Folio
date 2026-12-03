@@ -1,0 +1,47 @@
+{# Адаптация интерфейса под узкие экраны. #}<style>
+/* Мобильные улучшения без изменения плотности настольной версии. */
+@media (max-width: 740px) {
+  .site-header { gap: 4px 8px; padding: 6px 16px; }
+  .site-header .site-links { gap: 6px; }
+  .site-header .site-links a.nav-home,.site-header #logout,.site-header .top-project-nav a { min-height:44px; }
+  .site-header .top-project-nav { gap:24px; margin:0; }
+  .site-header .top-project-nav a { padding:9px 0; }
+  button,.button,.project-menu>summary,.document-actions .actions a,.connect-back { min-height:44px; }
+  .project-menu .menu-items a { min-height:44px; display:flex;align-items:center; }
+  .project-head .actions { max-width:100%; }
+  input:not([type=checkbox]):not([type=file]),select,textarea { font-size:16px; min-height:44px; }
+  input[type=datetime-local] { min-width:0;max-width:100%; }
+  #login form>.primary,#login #showPassword { min-height:44px; }
+  #login #showPassword { width:44px; top:0; right:1px; }
+  #login .password-field input { padding-right:50px; }
+  .folio-activity .activity-filter select,.folio-activity .activity-filter button { height:auto;min-height:44px; }
+  .folio-activity .activity-table .request-open,.folio-activity .activity-results button { min-height:44px; }
+  .folio-dialog .icon-close:is(button),#contextDialog .icon-close,#generationDialog .icon-close { min-height:44px;width:44px; }
+  .folio-dialog .folio-dialog-head:is(div) { padding-top:10px;padding-bottom:10px;gap:8px; }
+  .folio-dialog .folio-dialog-actions button { min-height:44px; }
+  .folio-dialog .source-tabs button,.connect-tabs.source-tabs button { min-height:44px; }
+  .folio-dialog .current-spec>summary,#contextDialog .current-spec>summary { min-height:44px; }
+  .folio-dialog pre,.folio-dialog code { max-width:100%; }
+  .folio-dialog .section-title { flex-wrap:wrap; }
+  .folio-dialog .folio-dialog-actions { row-gap:8px; }
+}
+@media (max-width:400px) {
+  .site-header .site-links a.nav-home,.site-header #logout { padding:7px 10px; }
+  .connect-file { flex-wrap:wrap; }
+  .connect-file button { margin-left:auto; }
+  #contextDialog .folio-dialog-actions .dialog-delete { flex-basis:100%;justify-content:center;margin:0 0 2px; }
+  #contextDialog .folio-dialog-actions button:not(.dialog-delete) { flex:1 1 auto; }
+  .folio-activity .activity-table tr { gap:6px 8px; }
+}
+@media (max-width:360px) {
+  .activity-filter { grid-template-columns:minmax(0,1fr); }
+  .activity-search { grid-column:auto; }
+}
+@media (max-height:460px) and (orientation:landscape) {
+  .site-header { position:static; }
+  :root { scroll-padding-top:12px; }
+  body.login-mode #main { align-content:start;padding:16px 24px; }
+  #login .login-brand { margin-bottom:12px; }
+  dialog.folio-dialog:is(#contextDialog,#generationDialog,#deleteDialog,#requestDialog) { max-height:calc(100dvh - 12px);scroll-padding-top:64px; }
+}
+</style>

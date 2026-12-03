@@ -1,0 +1,23 @@
+{# Показывает метаданные сформированной документации. #}{% macro servers_view(servers) -%}
+{% for server in servers %}<div class="doc-server"><code>{{ server.url }}</code>{% if server.name %}<span>{{ server.name }}</span>{% endif %}{% if server.description %}<p>{{ server.description }}</p>{% endif %}{% if server.template %}<p class="subtle">Шаблон: <code>{{ server.template }}</code></p>{% endif %}{% if server.variables %}<dl class="contract-facts">{% for name,var in server.variables.items() if var is mapping %}<div><dt>{{ name }}</dt><dd>{{ var.default|default('Не указано') }}{% if var.enum %} (варианты: {{ var.enum|join(', ') }}){% endif %}{% if var.description %}<br>{{ var.description }}{% endif %}</dd></div>{% endfor %}</dl>{% endif %}{% if server.variants %}<p class="subtle">Другие адреса</p><ul class="doc-values">{% for url in server.variants %}<li><code>{{ url }}</code></li>{% endfor %}</ul>{% endif %}</div>{% endfor %}
+{%- endmacro %}
+{% macro external_info(value) -%}
+{% if value is mapping %}{% if value.description %}<p>{{ value.description }}</p>{% endif %}{% if value.url %}<p class="doc-url">{{ value.url }}</p>{% endif %}{% endif %}
+{%- endmacro %}
+{% macro metadata_view(doc) -%}
+{% set info=doc.metadata|default({}) %}
+{% if (doc.display_ai_overview and doc.description) or info.contact or info.license or info.termsOfService or info.summary or doc.display_servers or doc.tags or doc.external_docs or doc.webhooks or doc.json_schema_dialect %}
+<details class="doc-contract-info"><summary>Сведения об API</summary><div class="accordion-content">
+{% if doc.display_ai_overview and doc.description %}<h3 class="subhead">Исходное описание OpenAPI</h3><p>{{ doc.description }}</p>{% endif %}{% if info.summary and info.summary != doc.description and info.summary != doc.ai_overview_text %}<p>{{ info.summary }}</p>{% endif %}
+{% if info.contact or info.license or info.termsOfService or doc.json_schema_dialect %}<dl class="contract-facts">
+{% if info.contact is mapping %}<div><dt>Контакты</dt><dd>{% if info.contact.name %}{{ info.contact.name }}{% endif %}{% if info.contact.email %}<br>{{ info.contact.email }}{% endif %}{% if info.contact.url %}<br>{{ info.contact.url }}{% endif %}</dd></div>{% endif %}
+{% if info.license is mapping %}<div><dt>Лицензия</dt><dd>{{ info.license.name|default('') }}{% if info.license.identifier %}<br>{{ info.license.identifier }}{% endif %}{% if info.license.url %}<br>{{ info.license.url }}{% endif %}</dd></div>{% endif %}
+{% if info.termsOfService %}<div><dt>Условия использования</dt><dd>{{ info.termsOfService }}</dd></div>{% endif %}
+{% if doc.json_schema_dialect %}<div><dt>Диалект JSON Schema</dt><dd>{{ doc.json_schema_dialect }}</dd></div>{% endif %}
+</dl>{% endif %}
+{% if doc.display_servers %}<h3 class="subhead">Серверы OpenAPI</h3>{{ servers_view(doc.display_servers) }}{% endif %}
+{% if doc.tags %}<h3 class="subhead">Группы методов</h3><dl class="contract-facts">{% for tag in doc.tags if tag is mapping %}<div><dt>{{ tag.name|default('') }}</dt><dd>{{ tag.description|default('') }}{{ external_info(tag.externalDocs) }}</dd></div>{% endfor %}</dl>{% endif %}
+{% if doc.external_docs %}<h3 class="subhead">Внешняя документация</h3>{{ external_info(doc.external_docs) }}{% endif %}
+{% if doc.webhooks %}<h3 class="subhead">Webhooks</h3><p class="subtle">Обратные вызовы описаны в спецификации, Folio их не выполняет.</p>{% for name,hook in doc.webhooks.items() %}<h4>{{ name }}</h4><div class="codebox"><pre tabindex="0"><code>{{ hook|tojson(indent=2) }}</code></pre></div>{% endfor %}{% endif %}
+</div></details>{% endif %}
+{%- endmacro %}

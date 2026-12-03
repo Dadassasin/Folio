@@ -1,0 +1,72 @@
+﻿FOLIO – OPEN-METEO: КОМАНДЫ ДЛЯ ЗАЩИТЫ
+
+Копируй команды в PowerShell по одной. Python и PS1 не нужны.
+
+1. ПРОВЕРКА ИСХОДНОГО API БЕЗ FOLIO
+
+Документация: https://open-meteo.com/en/docs
+Базовый адрес: https://api.open-meteo.com
+
+Текущая температура в Москве:
+
+curl.exe -i -sS --max-time 25 'https://api.open-meteo.com/v1/forecast?latitude=55.75&longitude=37.62&current=temperature_2m'
+
+Почасовой прогноз на один день:
+
+curl.exe -i -sS --max-time 25 'https://api.open-meteo.com/v1/forecast?latitude=55.75&longitude=37.62&hourly=temperature_2m&forecast_days=1'
+
+Ожидается HTTP 200 и JSON. Это прогнозные данные Open-Meteo, а не измерения Folio.
+
+2. ПОДКЛЮЧЕНИЕ ПРОЕКТА ПО ССЫЛКЕ
+
+В Folio выбери «Добавить API», загрузку по URL, вставь официальную спецификацию:
+
+https://raw.githubusercontent.com/open-meteo/open-meteo/main/openapi/forecast.yml
+
+После проверки создай проект. Спецификация большая, в ней OpenAPI 3.1.0; проверь, что импорт завершился успешно. Сервер задан в разделе маршрута, поэтому при необходимости укажи базовый адрес вручную:
+
+https://api.open-meteo.com
+
+В настройках сбора запросов выбери «Через прокси», подключи прокси и разреши сохранение тел ответов, если требуется показать примеры.
+
+3. ВВОД АДРЕСА И КЛЮЧА
+
+Выполни команду, затем вставь адрес прокси из Folio и нажми Enter:
+
+$weatherProxy = (Read-Host "Open-Meteo proxy URL").TrimEnd('/')
+
+Сначала скопируй и выполни следующую строку. PowerShell остановится и попросит нажать Enter. Только после этого скопируй полный ключ проекта Open-Meteo из Folio, вернись в PowerShell и нажми Enter (НЕ вставляй ключ в консоль). Команда сама прочитает буфер обмена.
+
+Read-Host "Copy Open-Meteo key from Folio, then press Enter (do not paste)" | Out-Null; $weatherKey = ([string](Get-Clipboard -Raw)).Trim(); if ($weatherKey -cmatch '^[A-Za-z0-9_-]{43}$') { Write-Host "Key format OK: $($weatherKey.Length) characters" } else { Remove-Variable weatherKey -ErrorAction SilentlyContinue; throw 'Wrong key format. Copy the full 43-character Folio key and retry.' }
+
+Ожидается: Key format OK: 43 characters. Это проверка формата, а не проверка действительности ключа. Если возникла ошибка, повтори эту строку. Ключ не выводится на экран. Не копируй следующую команду, пока не нажал Enter.
+
+4. ЗАПРОСЫ ЧЕРЕЗ FOLIO
+
+Текущая температура в Москве:
+
+curl.exe -i -sS --max-time 25 -H "X-Folio-Proxy-Key: $weatherKey" "$weatherProxy/v1/forecast?latitude=55.75&longitude=37.62&current=temperature_2m"
+
+Температура и скорость ветра в Краснодаре:
+
+curl.exe -i -sS --max-time 25 -H "X-Folio-Proxy-Key: $weatherKey" "$weatherProxy/v1/forecast?latitude=45.04&longitude=38.98&current=temperature_2m,wind_speed_10m"
+
+Почасовой прогноз на один день:
+
+curl.exe -i -sS --max-time 25 -H "X-Folio-Proxy-Key: $weatherKey" "$weatherProxy/v1/forecast?latitude=55.75&longitude=37.62&hourly=temperature_2m&forecast_days=1"
+
+Ошибочный запрос с широтой вне допустимого диапазона (ожидается HTTP 400 от исходного API):
+
+curl.exe -i -sS --max-time 25 -H "X-Folio-Proxy-Key: $weatherKey" "$weatherProxy/v1/forecast?latitude=999&longitude=37.62&current=temperature_2m"
+
+5. ПРОСМОТР РЕЗУЛЬТАТОВ
+
+Открой активность нового проекта. Покажи, что один маршрут GET /v1/forecast вызывается с разными параметрами. Раскрой записи успешных и ошибочного обращения. Запусти генерацию и покажи параметры запроса, схемы ответов, примеры и статистику.
+
+Что сказать: Open-Meteo является внешним погодным API. Folio не вычисляет прогноз, а регистрирует HTTP-запросы и ответы, после чего формирует документацию на основе спецификации и журналов.
+
+6. ЗАВЕРШЕНИЕ
+
+Remove-Variable weatherKey -ErrorAction SilentlyContinue
+
+Примечание: URL официальной спецификации и параметры сверены с документацией Open-Meteo, заголовок прокси и обработка query-параметров – с исходниками Folio 2.4. Импорт полной спецификации и запросы через облачный прокси не проверены на действующем стенде. Перед защитой выполни команды один раз. Бесплатный API предназначен для некоммерческого использования.

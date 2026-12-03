@@ -1,0 +1,23 @@
+{# Основной HTML-каркас приложения. #}<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if help_page %}Справка{% elif login_page %}Вход{% else %}Документация API{% endif %} | Folio</title>{% include 'folio-favicon.html' %}
+<style>{% include 'styles/platform-01.css' %}</style>{% include 'shared-style.html' %}<style>{% include 'styles/platform-02.css' %}</style>{% include 'editorial-style.html' %}<style>{% include 'styles/platform-03.css' %}</style>{% include 'studio-style.html' %}{% include 'refined-style.html' %}<style>{% include 'styles/platform-04.css' %}</style>{% include 'folio-tokens.html' %}{% include 'folio-style.html' %}<style>{% include 'styles/platform-05.css' %}</style><style id="folioDocStyle">{% include 'folio-document-css.html' %}{% include 'folio-motion-css.html' %}</style>{% include 'folio-mobile-style.html' %}<style>{% include 'styles/platform-06.css' %}</style>{% include 'folio-components.html' %}<style>{% include 'styles/platform-07.css' %}</style>{% include 'folio-code-style.html' %}<style>{% include 'styles/platform-08.css' %}</style><style>
+.service-notice{display:flex;align-items:center;gap:12px;padding:12px 16px;margin:12px auto 0;width:calc(100% - 32px);max-width:1180px;background:var(--warning-soft,#faf1dc);border:1px solid #d6bd8b;border-radius:8px;color:var(--warning,#815811);font-size:14px}.service-notice[hidden]{display:none}.service-notice>svg{flex:none}.service-notice>div{flex:1;min-width:0}.service-notice strong,.service-notice span{display:block}.service-notice span{font-size:13px;margin-top:1px}.service-notice button{flex:none;color:inherit;background:transparent;border-color:currentColor;min-height:36px}.service-notice button:disabled{opacity:.6}.login-mode:has(.service-notice:not([hidden])) #main{min-height:calc(100dvh - 100px)}body[data-service-unavailable] :is(#generate,.home-create,#saveSpec,#saveSettings,#commitImport,#signIn,#resumeGeneration,#cancelGeneration){opacity:.55;cursor:not-allowed}@media(max-width:480px){.service-notice{flex-wrap:wrap;gap:8px}.service-notice>div{flex-basis:calc(100% - 32px)}.service-notice button{margin-left:30px}}
+</style><style>{% include 'styles/project-loading.css' %}</style></head><body class="{% if session_verified or help_page %}workspace-boot{% else %}login-mode{% endif %}{% if not login_page and not help_page %} session-checking{% endif %}">
+<a class="skip" href="#main">К содержимому</a>{% from 'site-header.html' import site_header %}{{ site_header(api_id=api_id, initially_hidden=not (session_verified or help_page), help_page=help_page, session_verified=session_verified,initial_profile=initial_profile) }}
+<div id="serviceNotice" class="service-notice" role="status" aria-live="polite"{% if not degraded %} hidden{% endif %}>
+  <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M8 16a6 6 0 0 1 4-2m-8-3a12 12 0 0 1 3-2m4-3a17 17 0 0 1 10 5m-4 5a8 8 0 0 0-3-1"/><circle cx="12" cy="20" r=".8" fill="currentColor"/></svg>
+  <div><strong id="serviceNoticeTitle">Сервис временно недоступен</strong><span id="serviceNoticeText">Некоторые функции ограничены. Проверяем подключение.</span></div><button id="serviceRetry" type="button" class="button">Проверить</button>
+</div>
+{% include 'platform-content.html' %}
+<div id="folioToast" class="folio-toast" popover="manual" hidden>
+  <svg class="toast-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.6L16 9"/></svg>
+  <svg class="toast-info" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+  <svg class="toast-error" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16h.01"/></svg>
+  <span id="toastText"></span>
+  <button id="dismissToast" type="button" aria-label="Закрыть уведомление"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div>
+<span id="toastAnnouncer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></span>
+{% include 'scripts/boot-guard.html' %}
+{% include 'platform-script.html' %}
+</body></html>

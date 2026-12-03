@@ -1,0 +1,27 @@
+/* Управляет открытием, закрытием и содержимым диалогов. */
+const contextKeys=['spec','import','integration','runs','settings'];
+let contextHome=initialView==='logs'?'logs':'overview',contextNode=null,contextAnchor=null,contextOpener=null;
+function activeTab(){const [first,second]= (location.hash.slice(1)||initialView).split('/');if(['overview','logs'].includes(first)){contextHome=first;return contextKeys.includes(second)?second:first;}if(contextKeys.includes(first)){if(['import','integration'].includes(first)&&!contextNode)contextHome='logs';return first;}return contextHome;}
+function tab(){if(!apiId||!project||!$('login').hidden)return;const key=activeTab(),main=contextKeys.includes(key)?contextHome:key,dialog=$('contextDialog');
+ if($('deleteDialog')?.open||$('generationDialog')?.open){if(currentJob?.status==='done')generationActions({done:true});return;}
+ // Панель остаётся в DOM до конца анимации выхода. Быстрый переход назад или вперёд отменяет ожидающий выход.
+ if(contextKeys.includes(key))folioCancelClose(dialog);
+ else if(dialog.open){if(!folioClosing.has(dialog)){const focus=contextOpener;folioClose(dialog).then(closed=>{if(!closed)return;contextOpener=null;tab();if(focus?.isConnected&&focus.checkVisibility())focus.focus();else $('projectMenu')?.querySelector('summary')?.focus();});}return;}
+ if(contextNode?.dataset.panel!==key){if(contextNode){$('contextDialog').insertBefore($('contextMessage'),$('contextContent'));contextAnchor.after(contextNode);contextAnchor.remove();contextNode=null;contextAnchor=null;}}
+ document.querySelectorAll('[data-panel]').forEach(n=>n.hidden=n.dataset.panel!==main&&n!==contextNode);document.querySelectorAll('[data-tab]').forEach(n=>{if(n.dataset.tab===main)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});$('sectionSelect').value=main;document.title=project.name+' | Folio';document.querySelector('.project-head')?.setAttribute('data-view',main);$('generate').hidden=main!=='overview'&&!project?.active_job_id;$('settingsTabs').hidden=true;$('logTabs').hidden=true;
+ if(contextKeys.includes(key)){if(!contextNode){contextNode=document.querySelector('[data-panel="'+key+'"]');contextAnchor=document.createComment('context');contextNode.before(contextAnchor);$('contextContent').append(contextNode);const body=contextNode.querySelector('.folio-dialog-body');body.prepend($('contextMessage'));dialogResult(key,false);if(key==='runs')showRunHistory();body.scrollTop=0;}contextNode.hidden=false;const title=contextNode.querySelector('h2');$('contextHeading').textContent=title?.textContent||'Действие с API';if(!dialog.open){$('contextMessage').textContent='';$('contextMessage').classList.remove('error');$('message').textContent='';if(key==='settings'&&project){$('settingName').value=project.name;$('captureBodies').checked=!!project.capture_bodies;$('bodyFields').value=(project.body_fields||[]).join(', ');$('bodyFieldsGroup').open=!!(project.body_fields||[]).length;bodyPolicy();clearField('settingName');}if(!contextOpener)contextOpener=document.activeElement;dialog.showModal();$('closeContext').focus();}if(key==='spec'&&!specLoaded)loadCurrentSpec().catch(showError);}}
+// Завершённая операция заменяет форму редактирования, а не увеличивает диалог.
+function dialogResult(key,done){
+ const panel=document.querySelector('[data-panel="'+key+'"]');if(!panel)return;
+ const editor=panel.querySelector('[data-dialog-editor]'),edit=panel.querySelector('[data-dialog-edit-actions]'),result=panel.querySelector('[data-dialog-result-actions]');if(!editor||!edit||!result)return;
+ editor.hidden=done;edit.hidden=done;result.hidden=!done;
+ if(!done){if(key==='import')$('importResult').hidden=true;else $('specSavedResult').hidden=true;}
+ else if(contextNode===panel&&$('contextDialog').open){panel.querySelector('.folio-dialog-body').scrollTop=0;(result.querySelector('.primary')||result.querySelector('button')).focus({preventScroll:true});}
+}
+function closeContext(){if(!$('contextDialog')?.open)return;location.hash=contextHome;}
+document.addEventListener('click',e=>{if(e.target.closest('[data-close-context]'))closeContext();});
+$('contextDialog')?.addEventListener('close',()=>{runDetailRevision++;const n=$('contextMessage');n.textContent='';n.classList.remove('error');if($('rotateConfirm')){$('rotateConfirm').hidden=true;keyRevealed=false;renderConnectionKey();}});
+$('closeContext')?.addEventListener('click',closeContext);$('contextDialog')?.addEventListener('cancel',e=>{e.preventDefault();closeContext()});
+// Сохраняем исходную вкладку в URL, чтобы прямые ссылки, обновление и переход назад сохраняли контекст.
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!apiId)return;const key=a.getAttribute('href').slice(1);if(contextKeys.includes(key)){e.preventDefault();contextOpener=a.closest('#projectMenu')?$('projectMenu').querySelector('summary'):a;location.hash=contextHome+'/'+key;}});
+window.addEventListener('hashchange',()=>{tab();if(project&&$('login').hidden&&activeTab()==='overview'&&!project.published)loadLiveDocument();if($('projectMenu'))$('projectMenu').open=false;});document.addEventListener('click',e=>{if($('projectMenu')&&!$('projectMenu').contains(e.target))$('projectMenu').open=false;});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('projectMenu')?.open){$('projectMenu').open=false;$('projectMenu').querySelector('summary').focus();}});$('sectionSelect')?.addEventListener('change',()=>location.hash=$('sectionSelect').value);

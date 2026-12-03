@@ -1,0 +1,83 @@
+﻿FOLIO – SWAGGER PETSTORE: КОМАНДЫ ДЛЯ ЗАЩИТЫ
+
+Копируй команды в PowerShell по одной. Python и PS1 не нужны.
+
+1. ПРОВЕРКА ИСХОДНОГО API БЕЗ FOLIO
+
+Оригинальная документация (открыть в браузере):
+https://petstore3.swagger.io/
+
+Адрес исходного API:
+https://petstore3.swagger.io/api/v3
+
+Получить остатки магазина напрямую:
+
+curl.exe -i -sS --max-time 25 'https://petstore3.swagger.io/api/v3/store/inventory'
+
+Получить доступных животных напрямую:
+
+curl.exe -i -sS --max-time 25 'https://petstore3.swagger.io/api/v3/pet/findByStatus?status=available'
+
+Покажи HTTP-ответ и JSON. Это обычное обращение к Swagger Petstore, Folio в нём не участвует.
+
+2. ПОДКЛЮЧЕНИЕ ПРОЕКТА ПО ССЫЛКЕ
+
+В Folio нажми «Добавить API», выбери загрузку по URL, вставь:
+
+https://petstore3.swagger.io/api/v3/openapi.json
+
+Проверь спецификацию и создай проект. Если Petstore уже есть, используй существующий проект и не создавай дубликат. В настройках сбора запросов выбери «Через прокси», адрес исходного API:
+
+https://petstore3.swagger.io/api/v3
+
+Подключи прокси. Если нужно показать примеры запросов и ответов, включи сохранение тел в настройках проекта.
+
+3. ВВОД АДРЕСА И КЛЮЧА PETSTORE
+
+Выполни первую команду и вставь адрес прокси из Folio, затем нажми Enter. Адрес должен заканчиваться на /proxy/ID_ПРОЕКТА, без маршрута метода.
+
+$petProxy = (Read-Host "Petstore proxy URL").TrimEnd('/')
+
+Сначала скопируй и выполни следующую строку. PowerShell остановится и попросит нажать Enter. Только после этого скопируй полный ключ проекта Petstore из Folio, вернись в PowerShell и нажми Enter (НЕ вставляй ключ в консоль). Команда сама прочитает буфер обмена.
+
+Read-Host "Copy Petstore key from Folio, then press Enter (do not paste)" | Out-Null; $petKey = ([string](Get-Clipboard -Raw)).Trim(); if ($petKey -cmatch '^[A-Za-z0-9_-]{43}$') { Write-Host "Key format OK: $($petKey.Length) characters" } else { Remove-Variable petKey -ErrorAction SilentlyContinue; throw 'Wrong key format. Copy the full 43-character Folio key and retry.' }
+
+Ожидается: Key format OK: 43 characters. Это проверка формата, а не проверка действительности ключа. Если возникла ошибка, повтори эту строку. Ключ не выводится на экран. Не копируй следующую команду, пока не нажал Enter.
+
+Не используй ключ JSONPlaceholder для проекта Petstore. Если ключ уже не виден в интерфейсе, замени его только при необходимости и сохрани новый ключ для текущей демонстрации.
+
+4. ЗАПРОСЫ ЧЕРЕЗ ПРОКСИ FOLIO
+
+GET – остатки магазина (ожидается HTTP 200). Тот же метод, который ранее вызывался напрямую:
+
+curl.exe -i -sS --max-time 25 -H "X-Folio-Proxy-Key: $petKey" "$petProxy/store/inventory"
+
+GET – доступные животные:
+
+curl.exe -i -sS --max-time 25 -H "X-Folio-Proxy-Key: $petKey" "$petProxy/pet/findByStatus?status=available"
+
+GET – проданные животные:
+
+curl.exe -i -sS --max-time 25 -H "X-Folio-Proxy-Key: $petKey" "$petProxy/pet/findByStatus?status=sold"
+
+GET – животное по ID:
+
+curl.exe -i -sS --max-time 25 -H "X-Folio-Proxy-Key: $petKey" "$petProxy/pet/1"
+
+GET – проверка отсутствующего животного (вероятен HTTP 404):
+
+curl.exe -i -sS --max-time 25 -H "X-Folio-Proxy-Key: $petKey" "$petProxy/pet/999999999"
+
+Petstore – общедоступный изменяемый тестовый API. Наличие животных и фактические ответы могут различаться. Запросы списка могут возвращать объёмный JSON. Для короткой демонстрации достаточно /store/inventory и двух запросов по ID.
+
+5. ПРОСМОТР РЕЗУЛЬТАТА
+
+Открой активность Petstore в Folio. Покажи появившиеся записи, статусы и время выполнения. Сравни исходный запрос к /store/inventory и запрос через Folio: прокси возвращает ответ исходного API и дополнительно регистрирует обращение.
+
+Запусти генерацию либо открой уже готовую документацию Petstore. Покажи список операций, вложенные схемы, массивы, структуры тел и ответы. Сравни с оригинальным Swagger UI.
+
+6. ЗАВЕРШЕНИЕ
+
+Remove-Variable petKey -ErrorAction SilentlyContinue
+
+Примечание: маршруты и заголовок прокси Folio сверены с исходниками 2.4. Сетевые запросы в текущей среде не выполнялись. Перед защитой проверь доступность Petstore на своём компьютере.
